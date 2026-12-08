@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>蔡旻欣 & 邜航宣｜婚禮程序單</title>
+    <meta name="description" content="禮拜程序、讀經、詩歌與攝影留念。" />
+    <!-- 給現場賓客掃 QR Code 看的頁面，不讓搜尋引擎收錄 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1b0f0c" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tnm2026.github.io/wedding-invite/program/" />
+    <meta property="og:title" content="蔡旻欣 & 邜航宣｜婚禮程序單" />
+    <meta property="og:description" content="禮拜程序、讀經、詩歌與攝影留念。" />
+    <meta property="og:image" content="https://tnm2026.github.io/wedding-invite/program/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preload" href="floral.webp" as="image" type="image/webp" />
+    <link rel="preload" href="fonts/tc-600.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- 封面照婚禮投影片的封面，內容照紙本定稿「觀禮程序單_1206_道林紙.pdf」。
+         字型都放在 fonts/，不連 Google Fonts（教會收訊不好也能開），而且只收這一頁用到的字：
+         改文字如果出現新的字，要重跑 agent repo 的 100_Todo/drafts/design/2026-12-07_程序單網頁版/build.mjs -->
+    <style>
+      @font-face { font-family: 'TC'; src: url('fonts/tc-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+      @font-face { font-family: 'TC'; src: url('fonts/tc-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+      @font-face { font-family: 'Names'; src: url('fonts/names.woff2') format('woff2'); font-display: swap; }
+      @font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-bi.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'Lora'; src: url('fonts/lora-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+      :root {
+        --paper: #f5efe3;
+        --card: #ede5d7;
+        --ink: #2b2a28;
+        --ink-2: #62574b;
+        --wine: #86333a;
+        --wine-deep: #47010b;
+        --gold: #b8975b;
+        --gold-ink: #7a5d2c;
+        --line: rgba(184, 151, 91, 0.45);
+        --dark: #1b0f0c;
+        --tc: 'TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+        --en: 'Cormorant', 'Times New Roman', serif;
+        --nav: 64px;
+        --g: 24px;
+        --col: 480px;
+        --safe: env(safe-area-inset-bottom, 0px);
+        --vh: 100vh;
+        --lvh: 100vh;
+      }
+      @supports (height: 100svh) { :root { --vh: 100svh; --lvh: 100lvh; } }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { color-scheme: only light; background: var(--dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { margin: 0; color: var(--ink); font: 500 18px/1.6 var(--tc); -webkit-tap-highlight-color: transparent; }
+      h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+      li { list-style: none; }
+      a { color: inherit; text-decoration: none; }
+      img, svg { display: block; }
+      svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .f { fill: currentColor; fill-opacity: var(--fill, 0); } /* 圖示可填色的部分，選到的分頁才填 */
+      .i { display: inline-block; } /* 一個詞組：手機字體調大、一行放不下時，在詞組之間換行 */
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .app { position: relative; max-width: var(--col); margin: 0 auto; background: var(--dark); }
+      .view { display: flex; flex-direction: column; }
+      .js .view { min-height: var(--lvh); }
+      .js .view:not(.is-on) { display: none; }
+      .js .view.is-on { animation: view 0.28s ease-out; }
+      @keyframes view { from { opacity: 0; } }
+
+      /* ── 花卉上的象牙卡：封面、主婚人、謝詞，跟投影片封面同一套 ── */
+      .card { position: relative; width: min(82%, 336px); margin: 0 auto; padding: 46px 30px 44px; text-align: center; background: var(--card); box-shadow: 0 8px 36px rgba(0, 0, 0, 0.5); }
+      .card::before, .card::after { content: ''; position: absolute; pointer-events: none; border: solid var(--gold); }
+      .card::before { inset: 9px; border-width: 3px; }
+      .card::after { inset: 16px; border-width: 1px; }
+      .cross { fill: currentColor; stroke: none; }
+
+      .hero { position: relative; }
+      .hero__bg { position: sticky; top: 0; height: var(--lvh); margin-bottom: calc(var(--lvh) * -1); background: url('floral.webp') center top / cover, url('data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoUAB4APt1ao02opSMiN/qoARAbiWUAwoAj+rJ6iWJ+pn3YYrzTp8wA/u7dv5r/njNdtLh3ribUFPeKPS8AC528TqQG42Q+WVTVrfVL0Avg1c0tltpMPUeQMuvt4+To3zD5QlShyQAAAA==') center top / cover, var(--dark); }
+      .cover { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--vh) - var(--nav) - var(--safe)); padding: 30px 0 58px; }
+      .cover .card { --w: max(240px, min(82vw, 340px, (var(--vh) - 64px - 92px) * 0.76)); width: var(--w); padding: 2.7em 0 2.6em; font-size: calc(var(--w) / 20); line-height: 1.4; }
+      html:not(.moved) .cover .card { animation: card 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+      @keyframes card { from { opacity: 0; transform: translateY(16px); } }
+      .cover__holy { font: 700 0.72em/1.4 var(--en); letter-spacing: 0.42em; text-indent: 0.42em; color: var(--gold-ink); }
+      .cover__script { width: 80%; height: auto; margin: 0.95em auto 1.5em; }
+      .cover__names { display: flex; align-items: center; justify-content: center; gap: 0.5em; font: 1.36em/1.4 'Names', var(--tc); color: var(--wine); white-space: nowrap; }
+      .cover__names span { letter-spacing: 0.18em; margin-right: -0.18em; }
+      .cover__names span + svg { margin-left: 0.18em; }
+      .cover__names .cross { width: auto; height: 0.76em; color: var(--gold); transform: translateY(-0.07em); }
+      .cover__date { display: flex; justify-content: center; gap: 2.3em; margin-top: 1.3em; padding-left: 0.12em; font: 700 0.86em/1.4 'Lora', serif; letter-spacing: 0.12em; color: var(--wine); }
+      .cover__date span + span { position: relative; }
+      .cover__date span + span::before { content: ''; position: absolute; left: -1.21em; top: 0.22em; bottom: 0.18em; width: 1px; background: currentColor; }
+      .cover__what { margin-top: 0.8em; font-weight: 600; font-size: 1.14em; letter-spacing: 0.34em; text-indent: 0.34em; }
+      .cover__when { margin-top: 0.6em; font-size: 0.9em; letter-spacing: 0.1em; color: #5a5853; }
+      .cue { position: absolute; left: 50%; bottom: 4px; width: 56px; height: 48px; margin-left: -28px; display: grid; place-items: center; color: #f3e6c8; filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 2px #000); }
+      .cue svg { width: 30px; height: 30px; stroke-width: 2; animation: cue 1.8s ease-in-out 1.2s 3; }
+      @keyframes cue { 50% { transform: translateY(6px); } }
+
+      .hosts { margin-bottom: 22px; padding-inline: 20px; }
+      .hosts dt { font-size: 16px; letter-spacing: 0.12em; color: var(--gold-ink); }
+      .hosts dd { font-size: 21px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; }
+      .hosts div + div { margin-top: 16px; }
+      .hosts__staff { margin: 24px auto 0; padding-top: 22px; width: max-content; border-top: 1px solid var(--line); text-align: left; }
+      .hosts__staff div { display: flex; align-items: baseline; gap: 16px; }
+      .hosts__staff div + div { margin-top: 4px; }
+      .hosts__staff dd { font-size: 18px; letter-spacing: 0.04em; }
+
+      /* ── 每個分頁開頭：花卉＋小名牌 ── */
+      .band { position: relative; display: grid; place-items: center; height: 136px; }
+      .band--scripture, .band--hymns, .band--photo, .outro { background-image: url('floral.webp'); background-color: var(--dark); }
+      .band--scripture { background-size: 560px auto; background-position: 62% 78%; }
+      .band--hymns { background-size: 520px auto; background-position: 50% 3%; }
+      .band--photo { background-size: 560px auto; background-position: 30% 96%; }
+      .plaque { position: relative; padding: 15px 30px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); color: var(--wine); font-size: 25px; font-weight: 600; line-height: 1.4; letter-spacing: 0.24em; text-indent: 0.24em; white-space: nowrap; }
+      .plaque::before, .plaque::after { content: ''; position: absolute; pointer-events: none; border: solid var(--gold); }
+      .plaque::before { inset: 5px; border-width: 2px; }
+      .plaque::after { inset: 9px; border-width: 1px; }
+      .sheet { position: relative; padding: 14px var(--g) 44px; background: var(--paper); border-top: 3px solid var(--gold); }
+      .sheet::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid var(--gold); }
+      .sheet--last { flex: 1; padding-bottom: calc(var(--nav) + var(--safe) + 44px); }
+
+      /* ── 禮拜程序 ── */
+      .step { display: grid; grid-template-columns: 52px 1fr; }
+      .step__no { padding-top: 21px; font: italic 700 34px/1 var(--en); font-feature-settings: 'lnum'; color: var(--wine); }
+      .step__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 17px; border-bottom: 1px solid var(--line); }
+      .step:last-child .step__in { border: 0; }
+      .step h3 { font-size: 26px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; }
+      .step__what { font-size: clamp(16px, 4.45vw, 18px); line-height: 1.55; }
+      .step__who { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+      .step__topic { margin: 4px 0 6px; font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--wine); }
+      .step__topic > span { display: block; }
+      .step__topic > span + span { margin-left: -0.5em; }
+      .go { flex: none; width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #f7ecd4; background: var(--wine); box-shadow: inset 0 0 0 3px var(--wine), inset 0 0 0 4px rgba(216, 184, 119, 0.65); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-indent: 0.08em; }
+      .go svg { width: 24px; height: 24px; }
+      a:active .go, .after:active { background: var(--wine-deep); }
+      .after { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; margin-top: 14px; color: #f7ecd4; background: var(--wine); box-shadow: inset 0 0 0 3px var(--wine), inset 0 0 0 4px rgba(216, 184, 119, 0.65); font-size: 19px; font-weight: 600; letter-spacing: 0.06em; }
+      .after svg { width: 26px; height: 26px; }
+
+      /* ── 讀經 ── */
+      .readers { padding: 14px 0 4px; text-align: center; color: var(--ink-2); }
+      .passage { padding: 22px 0 10px; }
+      .passage + .passage { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 34px; }
+      .passage h3 { margin-bottom: 14px; padding-left: 34px; font-size: 21px; font-weight: 600; line-height: 1.5; letter-spacing: 0.06em; color: var(--wine); }
+      .passage h3 span { margin: 0 0.12em; }
+      .verse { position: relative; padding-left: 34px; font-size: clamp(22px, 6.15vw, 25px); line-height: 1.72; letter-spacing: 0.02em; }
+      .verse + .verse { margin-top: 14px; }
+      .verse sup { position: absolute; left: 0; top: 0; font: italic 700 21px/1 var(--en); font-feature-settings: 'lnum'; color: var(--gold-ink); translate: 0 0.5em; }
+      .verse > span { display: block; }
+
+      /* ── 詩歌 ── */
+      .sheet--hymns { padding-top: 5px; }
+      .seg { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 calc(var(--g) * -1); padding: 0 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .seg a { display: grid; place-items: center; height: 58px; font-size: 20px; font-weight: 600; letter-spacing: 0.14em; text-indent: 0.14em; color: var(--ink-2); }
+      .seg a[aria-current] { color: var(--wine); box-shadow: inset 0 -4px 0 var(--wine); }
+      .js .song:not(.is-on) { display: none; }
+      .song { padding-top: 18px; scroll-margin-top: 67px; }
+      .song__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+      .song h3 { font-size: 23px; font-weight: 600; line-height: 1.5; letter-spacing: 0.04em; color: var(--wine); }
+      .song__head i { font: italic 700 20px/1.3 var(--en); color: var(--gold-ink); }
+      .lyrics { margin-top: 12px; font-size: clamp(24px, 6.7vw, 27px); font-weight: 600; line-height: 1.55; letter-spacing: 0.02em; }
+      .lyrics p > span, .lyrics p > b { display: block; }
+      .lyrics p + p { margin-top: 9px; }
+      .lyrics p + .gap { margin-top: 22px; }
+      .lyrics b { font: 700 1.16em/1.34 var(--en); letter-spacing: 0; color: var(--wine); }
+      .lyrics span b { color: inherit; line-height: 1; }
+
+      /* ── 攝影留念 ── */
+      .lead { padding: 20px 0 8px; text-align: center; font-size: 23px; font-weight: 600; letter-spacing: 0.1em; }
+      .photo li { display: flex; align-items: center; gap: 8px; min-height: 72px; border-bottom: 1px solid var(--line); font-size: 25px; font-weight: 600; letter-spacing: 0.06em; }
+      .photo li:last-child { border: 0; }
+      .photo b { width: 44px; font: italic 700 38px/1 var(--en); font-feature-settings: 'lnum'; color: var(--wine); }
+      .outro { padding: 64px 0 calc(var(--nav) + var(--safe) + 64px); background-size: cover; background-position: 50% 100%; }
+      .thanks { padding-inline: 22px; }
+      .thanks h2 { font: italic 700 34px/1.12 var(--en); color: var(--wine); margin-bottom: 20px; }
+      .thanks p { font-size: 18px; line-height: 1.95; }
+      .thanks p > span { display: block; }
+      .thanks .thanks__en { margin-top: 14px; font: italic 700 19px/1.4 var(--en); color: var(--gold-ink); }
+      .thanks__sign { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; font: 22px/1.4 'Names', var(--tc); letter-spacing: 0.16em; color: var(--wine); }
+      .thanks__sign > span { display: inline; margin-right: -0.16em; }
+      .thanks__sign .cross { width: auto; height: 16px; color: var(--gold); }
+
+      /* ── 底部分頁 ── */
+      .tabs { position: fixed; z-index: 10; bottom: 0; left: 50%; width: min(100%, var(--col)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 6px var(--safe); background: var(--wine-deep); box-shadow: 0 -1px 0 rgba(206, 173, 110, 0.4); }
+      .tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: var(--nav); color: #cdb69c; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.1em; text-indent: 0.1em; }
+      .tabs svg { width: 27px; height: 27px; }
+      .tabs a[aria-current] { color: #f2d493; }
+      .tabs a[aria-current]::before { content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; background: #d8b877; }
+      .tabs a[aria-current] { --fill: 0.3; }
+
+      @media (min-width: 600px) {
+        html { background: linear-gradient(rgba(16, 8, 6, 0.55), rgba(16, 8, 6, 0.55)), url('floral.webp') center / cover fixed, var(--dark); }
+        .app { box-shadow: 0 0 60px rgba(0, 0, 0, 0.7); }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-order" viewBox="0 0 28 28"><path class="f" d="M5.6 5.2 7.9 7.5 5.6 9.8 3.3 7.5ZM5.6 11.7 7.9 14 5.6 16.3 3.3 14ZM5.6 18.2 7.9 20.5 5.6 22.8 3.3 20.5Z" /><path d="M12.4 7.5h12M12.4 14h12M12.4 20.5h12" /></symbol>
+      <symbol id="i-book" viewBox="0 0 28 28"><path class="f" d="M14 7.6C11.4 5.7 7.8 5 3.4 5.2v15.6c4.4-.2 8 .5 10.6 2.4 2.6-1.9 6.2-2.6 10.6-2.4V5.2C20.2 5 16.6 5.7 14 7.6Z" /><path d="M14 7.6v15.6M19.3 9.4v6.8M17 11.7h4.6" /></symbol>
+      <symbol id="i-note" viewBox="0 0 28 28"><ellipse class="f" cx="7.5" cy="21" rx="3.1" ry="2.6" /><ellipse class="f" cx="19.9" cy="18.6" rx="3.1" ry="2.6" /><path d="M10.6 21V7.2L23 4.8v13.8M10.6 11.6 23 9.2" /></symbol>
+      <symbol id="i-camera" viewBox="0 0 28 28"><path class="f" d="M3.4 10.2c0-1.1.9-2 2-2h3.3l1.9-2.9h6.8l1.9 2.9h3.3c1.1 0 2 .9 2 2v10.4c0 1.1-.9 2-2 2H5.4c-1.1 0-2-.9-2-2Z" /><circle cx="14" cy="15.1" r="4.3" /></symbol>
+    </svg>
+
+    <div class="app">
+      <main>
+        <section class="view is-on" id="order" aria-label="禮拜程序">
+          <div class="hero">
+            <div class="hero__bg"></div>
+            <header class="cover">
+              <div class="card">
+                <p class="cover__holy" lang="en">HOLY MATRIMONY</p>
+                <img class="cover__script" src="loved-to-love.webp" alt="Loved to love" width="900" height="478" />
+                <h1 class="cover__names" aria-label="蔡旻欣 與 邜航宣"><span>蔡 旻欣</span><svg class="cross" viewBox="0 0 30 43" aria-hidden="true"><path d="M17.4688 13.2041H29.5625V18.5791H17.4688V43H12.0938V18.5791H0V13.2041H12.0938V0H17.4688V13.2041Z"/></svg><span>邜 航宣</span></h1>
+                <p class="cover__date" lang="en"><span>SAT</span><span>DEC 12</span><span>2026</span></p>
+                <p class="cover__what">結婚感恩禮拜</p>
+                <p class="cover__when"><span class="i">上午九點三十分</span>　<span class="i">大甲靈糧堂</span></p>
+              </div>
+              <a class="cue" href="#order" aria-label="往下看禮拜程序"><svg viewBox="0 0 28 28"><path d="m6 10.5 8 8 8-8" /></svg></a>
+            </header>
+            <div class="card hosts">
+              <dl>
+                <div><dt>男方主婚人</dt><dd>蔡正洋 先生</dd><dd>王　粉 女士</dd></div>
+                <div><dt>女方主婚人</dt><dd>陳信華 女士</dd></div>
+              </dl>
+              <dl class="hosts__staff">
+                <div><dt>證婚</dt><dd>王銘智 牧師</dd></div>
+                <div><dt>司會</dt><dd>賴世達 實習傳道</dd></div>
+                <div><dt>司琴</dt><dd>高慶玟 姐妹</dd></div>
+              </dl>
+            </div>
+            <div class="band"><h2 class="plaque">禮拜程序</h2></div>
+          </div>
+          <div class="sheet sheet--last">
+            <ol>
+              <li class="step"><span class="step__no" aria-hidden="true">01</span><div class="step__in"><div><h3>宣召</h3><p class="step__who">司會</p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">02</span><div class="step__in"><div><h3>進場</h3><p class="step__what"><span class="i">伴郎伴娘、</span><span class="i">新郎入場</span></p><p class="step__who">司琴</p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">03</span><div class="step__in"><div><h3>新娘入場</h3><p class="step__who">司琴</p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">04</span><a class="step__in" href="#song-1"><div><h3>敬拜</h3><p class="step__what">Mighty 祢愛有能力</p><p class="step__who">會眾</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
+              <li class="step"><span class="step__no" aria-hidden="true">05</span><a class="step__in" href="#scripture"><div><h3>讀經</h3><p class="step__who"><span class="i">陳亮瑋　</span><span class="i">黃棉詩　</span><span class="i">伉儷</span></p></div><span class="go"><svg aria-hidden="true"><use href="#i-book" /></svg>經文</span></a></li>
+              <li class="step"><span class="step__no" aria-hidden="true">06</span><div class="step__in"><div><h3>禱告</h3><p class="step__who"><span class="i">郭憶琴　</span><span class="i">師母</span></p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">07</span><a class="step__in" href="#song-2"><div><h3>獻詩</h3><p class="step__what">好喜歡與你在一起</p><p class="step__who">大甲靈糧堂社青</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
+              <li class="step"><span class="step__no" aria-hidden="true">08</span><div class="step__in"><div><h3>勉勵</h3><p class="step__topic"><span><span class="i">愛，</span><span class="i">是一場</span></span><span>「航」向幸福的「欣」旅程</span></p><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">09</span><div class="step__in"><div><h3>證婚</h3><p class="step__what"><span class="i">點燭、</span><span class="i">盟約、</span><span class="i">交換信物、</span><span class="i">宣告、</span><span class="i">揭紗</span></p><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">10</span><div class="step__in"><div><h3>謝親恩</h3><p class="step__who"><span class="i">新郎、</span><span class="i">新娘</span></p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">11</span><a class="step__in" href="#song-3"><div><h3>唱詩</h3><p class="step__what">愛的真諦</p><p class="step__who">會眾</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
+              <li class="step"><span class="step__no" aria-hidden="true">12</span><div class="step__in"><div><h3>祝禱</h3><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
+              <li class="step"><span class="step__no" aria-hidden="true">13</span><div class="step__in"><div><h3>殿樂</h3><p class="step__what">新人退場</p><p class="step__who">司琴</p></div></div></li>
+            </ol>
+            <a class="after" href="#photo"><svg aria-hidden="true"><use href="#i-camera" /></svg>婚禮後請留步攝影留念</a>
+          </div>
+        </section>
+
+        <section class="view" id="scripture" aria-label="讀經">
+          <div class="band band--scripture"><h2 class="plaque">讀經</h2></div>
+          <div class="sheet sheet--last">
+            <p class="readers">陳亮瑋　黃棉詩　伉儷</p>
+            <article class="passage">
+              <h3>傳道書四章<span>9-12</span>節</h3>
+              <p class="verse"><sup>9</sup><span>兩個人總比一個人好，</span><span>因為二人勞碌</span><span>同得美好的果效。</span></p>
+              <p class="verse"><sup>10</sup><span>若是跌倒，</span><span>這人可以扶起他的同伴；</span><span>若是孤身跌倒，</span><span>沒有別人扶起他來，</span><span>這人就有禍了。</span></p>
+              <p class="verse"><sup>11</sup><span><span class="i">再者，</span><span class="i">二人同睡就都暖和，</span></span><span>一人獨睡怎能暖和呢？</span></p>
+              <p class="verse"><sup>12</sup><span>有人攻勝孤身一人，</span><span>若有二人便能敵擋他；</span><span>三股合成的繩子</span><span>不容易折斷。</span></p>
+            </article>
+            <article class="passage">
+              <h3>歌林多前書十三章<span>4-8</span>節</h3>
+              <p class="verse"><sup>4</sup><span><span class="i">愛是恆久忍耐，</span><span class="i">又有恩慈；</span></span><span>愛是不嫉妒；</span><span><span class="i">愛是不自誇，</span><span class="i">不張狂，</span></span></p>
+              <p class="verse"><sup>5</sup><span>不做害羞的事，</span><span>不求自己的益處，</span><span>不輕易發怒，</span><span>不計算人的惡，</span></p>
+              <p class="verse"><sup>6</sup><span><span class="i">不喜歡不義，</span><span class="i">只喜歡真理；</span></span></p>
+              <p class="verse"><sup>7</sup><span><span class="i">凡事包容，</span><span class="i">凡事相信，</span></span><span><span class="i">凡事盼望，</span><span class="i">凡事忍耐。</span></span></p>
+              <p class="verse"><sup>8</sup><span>愛是永不止息。</span></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="hymns" aria-label="詩歌">
+          <div class="band band--hymns"><h2 class="plaque">詩歌</h2></div>
+          <div class="sheet sheet--hymns sheet--last">
+            <nav class="seg" aria-label="選一首詩歌"><a href="#song-1">敬拜</a><a href="#song-2">獻詩</a><a href="#song-3">唱詩</a></nav>
+            <article class="song" id="song-1">
+              <header class="song__head"><h3>祢愛有能力</h3><i lang="en">Mighty</i><span>會眾</span></header>
+              <div class="lyrics">
+                <p><span><span class="i">祢在高處　</span><span class="i">大有能力</span></span><span><span class="i">萬物甦醒　</span><span class="i">來敬拜祢</span></span></p>
+                <p><span>祢的愛拯救我的心</span><span>祢的愛讓世界堅定</span></p>
+                <p class="gap"><b lang="en">Mighty is Your love</b><span>勝過了一切</span><span><span class="i">如洋海大浪　</span><span class="i">如眾水聲音</span></span></p>
+                <p class="gap"><b lang="en">Mighty is Your love</b><span><span class="i">超越了時空　</span><span class="i">覆蓋著地極</span></span><span><span class="i">祢愛有能力　</span><span class="i"><b lang="en">Mighty</b></span></span></p>
+              </div>
+            </article>
+            <article class="song" id="song-2">
+              <header class="song__head"><h3>好喜歡與你在一起</h3><i lang="en">I Really Love To Be With You</i><span>大甲靈糧堂社青</span></header>
+              <div class="lyrics">
+                <p><span>謝謝你牽著我手</span><span>高山低谷陪我走</span></p>
+                <p><span>從不放棄我</span><span><span class="i">真誠愛我　</span><span class="i">接納我</span></span></p>
+                <p><span><span class="i">一起做夢　</span><span class="i">一起笑</span></span><span>一起敬拜和禱告</span></p>
+                <p><span>一起慶賀每個生命的奇蹟</span></p>
+                <p class="gap"><span>好喜歡與你在一起</span><span><span class="i">分享生活　</span><span class="i">分享愛</span></span></p>
+                <p><span>沒有批判和論斷</span><span>心完全敞開</span></p>
+                <p><span>好喜歡與你在一起</span><span>像耶穌一樣地愛</span></p>
+                <p><span><span class="i">你我不孤單　</span><span class="i">這裡有愛</span></span></p>
+              </div>
+            </article>
+            <article class="song" id="song-3">
+              <header class="song__head"><h3>愛的真諦</h3><span>會眾</span></header>
+              <div class="lyrics">
+                <p><span>愛是恆久忍耐又有恩慈，</span><span>愛是不嫉妒，</span></p>
+                <p><span><span class="i">愛是不自誇、</span><span class="i">不張狂，</span></span><span>不做害羞的事，</span></p>
+                <p><span>不求自己的益處，</span><span>不輕易發怒，</span></p>
+                <p><span>不計算人家的惡，</span><span>不喜歡不義只喜歡真理，</span></p>
+                <p><span><span class="i">凡事包容、</span><span class="i">凡事相信、</span></span><span>凡事盼望，</span></p>
+                <p><span><span class="i">凡事忍耐、</span><span class="i">凡事要忍耐，</span></span><span>愛是永不止息。</span></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="photo" aria-label="攝影留念">
+          <div class="band band--photo"><h2 class="plaque">攝影留念</h2></div>
+          <div class="sheet">
+            <p class="lead">婚禮後請留步</p>
+            <ol class="photo">
+              <li><b>1</b>雙方家長</li>
+              <li><b>2</b>雙方家長與牧者</li>
+              <li><b>3</b>男方朋友</li>
+              <li><b>4</b>女方朋友</li>
+              <li><b>5</b>教會弟兄姐妹</li>
+            </ol>
+          </div>
+          <div class="outro">
+            <div class="card thanks">
+              <h2 lang="en">With love<br />&amp; blessings</h2>
+              <p><span>謝謝您來到我們的生命中，</span><span>使我們得以在神與眾人面前</span><span><span class="i">堅定盟約、</span><span class="i">同心同行。</span></span><span>願上帝賜福各位，</span><span>被愛與祝福環繞。</span><span><span class="i">願平安、</span><span class="i">喜樂與恩典，</span></span><span>常伴隨您往後的每一段旅程。</span></p>
+              <p class="thanks__en" lang="en">Thank you for celebrating<br />love with us.</p>
+              <p class="thanks__sign" aria-label="旻欣 與 航宣"><span>旻欣</span><svg class="cross" viewBox="0 0 30 43" aria-hidden="true"><path d="M17.4688 13.2041H29.5625V18.5791H17.4688V43H12.0938V18.5791H0V13.2041H12.0938V0H17.4688V13.2041Z"/></svg><span>航宣</span></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabs" aria-label="程序單分頁">
+        <a href="#order"><svg aria-hidden="true"><use href="#i-order" /></svg>程序</a>
+        <a href="#scripture"><svg aria-hidden="true"><use href="#i-book" /></svg>讀經</a>
+        <a href="#hymns"><svg aria-hidden="true"><use href="#i-note" /></svg>詩歌</a>
+        <a href="#photo"><svg aria-hidden="true"><use href="#i-camera" /></svg>攝影</a>
+      </nav>
+    </div>
+
+    <script>
+      // 底部分頁：一個分頁一個畫面，記住各自看到哪裡；沒有 JavaScript 時全部依序排成一頁
+      (function () {
+        var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+        var views = all('.view'), tabs = all('.tabs a'), songs = all('.song'), segs = all('.seg a');
+        var seg = document.querySelector('.seg'), saved = {}, cur = 'order', wait = false, lock = null, timer;
+        document.documentElement.classList.add('js');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+        function head(id) { return Math.round(document.querySelector('#' + id + ' .band').getBoundingClientRect().top + scrollY); }
+        function go(y, smooth) { scrollTo({ top: y, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); }
+        function on(list, test) { list.forEach(function (a) { test(a) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }
+        function pick(id) {
+          songs.forEach(function (s) { s.classList.toggle('is-on', s.id === id); });
+          on(segs, function (a) { return a.hash === '#' + id; });
+        }
+
+        // how：tap 點分頁或按鈕、seg 切換歌曲、back 上一頁
+        function open(hash, how) {
+          var id = hash.slice(1), song = /^song-[123]$/.test(id);
+          var next = song ? 'hymns' : /^(scripture|hymns|photo)$/.test(id) ? id : 'order', same = next === cur;
+          if (!same) saved[cur] = scrollY;
+          document.documentElement.classList.add('moved');
+          cur = next;
+          views.forEach(function (v) { v.classList.toggle('is-on', v.id === next); });
+          if (song) pick(id);
+          var bar = song ? head('hymns') + document.querySelector('#hymns .band').offsetHeight : 0;
+          if (how === 'back') go(!id && same ? 0 : saved[next] || head(next));
+          else if (song) { if (!same || scrollY > bar) go(bar); }
+          else if (same) go(head(next), true);
+          else go(Math.max(saved[next] || 0, head(next)));
+          mark();
+          awake(next === 'scripture' || next === 'hymns');
+        }
+
+        // 還在封面時，四個分頁都不亮
+        function mark() {
+          wait = false;
+          var cover = cur === 'order' && scrollY < head('order') - innerHeight * 0.5;
+          on(tabs, function (a) { return !cover && a.hash === '#' + cur; });
+        }
+
+        // 看經文、歌詞時螢幕不自動變暗，最多 8 分鐘；手機不支援就照原本設定
+        function awake(yes) {
+          clearTimeout(timer);
+          if (lock) { lock.release().catch(function () {}); lock = null; }
+          if (!yes || !navigator.wakeLock) return;
+          navigator.wakeLock.request('screen').then(function (l) {
+            if (lock) lock.release().catch(function () {});
+            lock = l;
+            timer = setTimeout(function () { awake(false); }, 480000);
+          }).catch(function () {});
+        }
+
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest('a[href^="#"]');
+          if (!a) return;
+          e.preventDefault();
+          var how = a.parentNode === seg ? 'seg' : 'tap';
+          // 有些內建瀏覽器不准改網址：換頁照常，只是上一頁不會回到前一個分頁
+          try { if (a.hash !== location.hash) history[how === 'seg' ? 'replaceState' : 'pushState'](null, '', a.hash); } catch (err) {}
+          open(a.hash, how);
+        });
+        addEventListener('popstate', function () { open(location.hash, 'back'); });
+        addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) awake(cur === 'scripture' || cur === 'hymns'); });
+
+        pick('song-1');
+        if (location.hash.length > 1) open(location.hash, 'tap'); else mark();
+      })();
+    </script>
+  </body>
+</html>
