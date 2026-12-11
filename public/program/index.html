@@ -1,419 +1,620 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="t-b">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>蔡旻欣 & 邜航宣｜婚禮程序單</title>
-    <meta name="description" content="禮拜程序、讀經、詩歌與攝影留念。" />
+    <meta name="description" content="禮拜程序、詩歌、經文與攝影留念。" />
     <!-- 給現場賓客掃 QR Code 看的頁面，不讓搜尋引擎收錄 -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#1b0f0c" />
+    <meta name="theme-color" content="#0f2318" />
     <meta name="color-scheme" content="only light" />
     <meta name="format-detection" content="telephone=no, date=no, address=no" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tnm2026.github.io/wedding-invite/program/" />
     <meta property="og:title" content="蔡旻欣 & 邜航宣｜婚禮程序單" />
-    <meta property="og:description" content="禮拜程序、讀經、詩歌與攝影留念。" />
+    <meta property="og:description" content="禮拜程序、詩歌、經文與攝影留念。" />
     <meta property="og:image" content="https://tnm2026.github.io/wedding-invite/program/og-image.jpg" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-    <link rel="preload" href="floral.webp" as="image" type="image/webp" />
-    <link rel="preload" href="fonts/tc-600.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- 封面照婚禮投影片的封面，內容照紙本定稿「觀禮程序單_1206_道林紙.pdf」。
-         字型都放在 fonts/，不連 Google Fonts（教會收訊不好也能開），而且只收這一頁用到的字：
-         改文字如果出現新的字，要重跑 agent repo 的 100_Todo/drafts/design/2026-12-07_程序單網頁版/build.mjs -->
+    <link rel="preload" href="fonts/tc-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/tc-700.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- 版面照紙本定稿（Figma 2029:2）；字型都放在 fonts/、只收這頁用到的字，
+         改文字要重跑 agent repo 100_Todo/drafts/design/2026-12-11_程序單網頁v3/build.mjs -->
     <style>
       @font-face { font-family: 'TC'; src: url('fonts/tc-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+      @font-face { font-family: 'TC'; src: url('fonts/tc-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
       @font-face { font-family: 'TC'; src: url('fonts/tc-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-      @font-face { font-family: 'Names'; src: url('fonts/names.woff2') format('woff2'); font-display: swap; }
-      @font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-      @font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-bi.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
-      @font-face { font-family: 'Lora'; src: url('fonts/lora-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'TC'; src: url('fonts/tc-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+      @font-face { font-family: 'CG'; src: url('fonts/cg-mi.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'CG'; src: url('fonts/cg-bi.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'CG'; src: url('fonts/cg-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'PF'; src: url('fonts/pf-b.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
+      /* ── 共用：照紙本定稿（象牙 #EDE5D7、酒紅 #8A2A32、思源宋體＋Cormorant 斜體＋Playfair 小標）── */
       :root {
-        --paper: #f5efe3;
-        --card: #ede5d7;
-        --ink: #2b2a28;
-        --ink-2: #62574b;
-        --wine: #86333a;
-        --wine-deep: #47010b;
-        --gold: #b8975b;
-        --gold-ink: #7a5d2c;
-        --line: rgba(184, 151, 91, 0.45);
-        --dark: #1b0f0c;
+        --paper: #ede5d7;
+        --wine: #8a2a32;
+        --foil: linear-gradient(115deg, #8a6630 0%, #c9a464 17%, #f0dda6 30%, #b48b48 45%, #e2c88d 61%, #9a7434 78%, #d4b878 92%, #a98540 100%);
         --tc: 'TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
-        --en: 'Cormorant', 'Times New Roman', serif;
-        --nav: 64px;
-        --g: 24px;
-        --col: 480px;
-        --safe: env(safe-area-inset-bottom, 0px);
+        --cg: 'CG', 'Cormorant Garamond', 'Times New Roman', serif;
+        --pf: 'PF', 'Playfair Display', 'Times New Roman', serif;
+        --pad: clamp(20px, 6.4vw, 32px);
+        --col: 33.5rem;
+        --bar: 52px;
+        --safe-b: env(safe-area-inset-bottom, 0px);
         --vh: 100vh;
         --lvh: 100vh;
+        /* 每款覆寫 */
+        --bg: var(--paper);
+        --ink: var(--wine);
+        --ink-2: #93474a;
+        --ink-3: rgba(138, 42, 50, 0.6);
+        --rule: rgba(138, 42, 50, 0.22);
+        --rule-2: rgba(138, 42, 50, 0.45);
+        --title: var(--wine);
+        --num: var(--wine);
+        --orn: url(#g-foil);
+        --press: rgba(138, 42, 50, 0.06);
+        --bar-bg: rgba(237, 229, 215, 0.93);
+        --bar-line: rgba(138, 42, 50, 0.16);
+        --bar-ink: rgba(138, 42, 50, 0.6);
+        --bar-on: var(--wine);
       }
       @supports (height: 100svh) { :root { --vh: 100svh; --lvh: 100lvh; } }
 
       *, *::before, *::after { box-sizing: border-box; }
-      html { color-scheme: only light; background: var(--dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-      body { margin: 0; color: var(--ink); font: 500 18px/1.6 var(--tc); -webkit-tap-highlight-color: transparent; }
-      h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+      html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+      html.lg { font-size: 112.5%; }
+      body { --lqip: none; margin: 0; color: var(--ink); font: 500 1.0625rem/1.8 var(--tc); word-break: keep-all; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+      h1, h2, h3, p, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
       li { list-style: none; }
       a { color: inherit; text-decoration: none; }
       img, svg { display: block; }
-      svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-      .f { fill: currentColor; fill-opacity: var(--fill, 0); } /* 圖示可填色的部分，選到的分頁才填 */
-      .i { display: inline-block; } /* 一個詞組：手機字體調大、一行放不下時，在詞組之間換行 */
-      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-      .app { position: relative; max-width: var(--col); margin: 0 auto; background: var(--dark); }
-      .view { display: flex; flex-direction: column; }
-      .js .view { min-height: var(--lvh); }
-      .js .view:not(.is-on) { display: none; }
-      .js .view.is-on { animation: view 0.28s ease-out; }
-      @keyframes view { from { opacity: 0; } }
+      i, cite { font-style: normal; }
+      .ic { fill: currentColor; }
+      .w { display: inline-block; word-break: normal; }
+      .nw { white-space: nowrap; }
+      :focus-visible { outline: 2px solid #b48b48; outline-offset: 3px; }
+      main { position: relative; overflow: clip; }
+      .backdrop { position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: var(--lvh); pointer-events: none; }
 
-      /* ── 花卉上的象牙卡：封面、主婚人、謝詞，跟投影片封面同一套 ── */
-      .card { position: relative; width: min(82%, 336px); margin: 0 auto; padding: 46px 30px 44px; text-align: center; background: var(--card); box-shadow: 0 8px 36px rgba(0, 0, 0, 0.5); }
-      .card::before, .card::after { content: ''; position: absolute; pointer-events: none; border: solid var(--gold); }
-      .card::before { inset: 9px; border-width: 3px; }
-      .card::after { inset: 16px; border-width: 1px; }
-      .cross { fill: currentColor; stroke: none; }
+      /* 燙金：字與線都用同一條漸層 */
+      .foil-text { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-      .hero { position: relative; }
-      .hero__bg { position: sticky; top: 0; height: var(--lvh); margin-bottom: calc(var(--lvh) * -1); background: url('floral.webp') center top / cover, url('data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoUAB4APt1ao02opSMiN/qoARAbiWUAwoAj+rJ6iWJ+pn3YYrzTp8wA/u7dv5r/njNdtLh3ribUFPeKPS8AC528TqQG42Q+WVTVrfVL0Avg1c0tltpMPUeQMuvt4+To3zD5QlShyQAAAA==') center top / cover, var(--dark); }
-      .cover { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--vh) - var(--nav) - var(--safe)); padding: 30px 0 58px; }
-      .cover .card { --w: max(240px, min(82vw, 340px, (var(--vh) - 64px - 92px) * 0.76)); width: var(--w); padding: 2.7em 0 2.6em; font-size: calc(var(--w) / 20); line-height: 1.4; }
-      html:not(.moved) .cover .card { animation: card 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-      @keyframes card { from { opacity: 0; transform: translateY(16px); } }
-      .cover__holy { font: 700 0.72em/1.4 var(--en); letter-spacing: 0.42em; text-indent: 0.42em; color: var(--gold-ink); }
-      .cover__script { width: 80%; height: auto; margin: 0.95em auto 1.5em; }
-      .cover__names { display: flex; align-items: center; justify-content: center; gap: 0.5em; font: 1.36em/1.4 'Names', var(--tc); color: var(--wine); white-space: nowrap; }
-      .cover__names span { letter-spacing: 0.18em; margin-right: -0.18em; }
-      .cover__names span + svg { margin-left: 0.18em; }
-      .cover__names .cross { width: auto; height: 0.76em; color: var(--gold); transform: translateY(-0.07em); }
-      .cover__date { display: flex; justify-content: center; gap: 2.3em; margin-top: 1.3em; padding-left: 0.12em; font: 700 0.86em/1.4 'Lora', serif; letter-spacing: 0.12em; color: var(--wine); }
-      .cover__date span + span { position: relative; }
-      .cover__date span + span::before { content: ''; position: absolute; left: -1.21em; top: 0.22em; bottom: 0.18em; width: 1px; background: currentColor; }
-      .cover__what { margin-top: 0.8em; font-weight: 600; font-size: 1.14em; letter-spacing: 0.34em; text-indent: 0.34em; }
-      .cover__when { margin-top: 0.6em; font-size: 0.9em; letter-spacing: 0.1em; color: #5a5853; }
-      .cue { position: absolute; left: 50%; bottom: 4px; width: 56px; height: 48px; margin-left: -28px; display: grid; place-items: center; color: #f3e6c8; filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 2px #000); }
-      .cue svg { width: 30px; height: 30px; stroke-width: 2; animation: cue 1.8s ease-in-out 1.2s 3; }
-      @keyframes cue { 50% { transform: translateY(6px); } }
+      /* ── 小標（紙本上緣那行）── */
+      .run { display: flex; align-items: center; justify-content: center; gap: 0.75em; font: 700 clamp(8px, 2.4vw, 10px) / 1 var(--pf); letter-spacing: 0.2em; text-transform: uppercase; color: var(--title); white-space: nowrap; }
+      .run span:last-child { margin-right: -0.2em; }
+      .run .ic-cross { width: 0.75em; height: 1.1em; fill: var(--orn); }
 
-      .hosts { margin-bottom: 22px; padding-inline: 20px; }
-      .hosts dt { font-size: 16px; letter-spacing: 0.12em; color: var(--gold-ink); }
-      .hosts dd { font-size: 21px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; }
-      .hosts div + div { margin-top: 16px; }
-      .hosts__staff { margin: 24px auto 0; padding-top: 22px; width: max-content; border-top: 1px solid var(--line); text-align: left; }
-      .hosts__staff div { display: flex; align-items: baseline; gap: 16px; }
-      .hosts__staff div + div { margin-top: 4px; }
-      .hosts__staff dd { font-size: 18px; letter-spacing: 0.04em; }
+      /* ── Loved to love（同一張字形遮罩，顏色由款式決定）── */
+      .script { position: relative; aspect-ratio: 1500 / 797; background: var(--script, var(--wine)); -webkit-mask: url('script-mask.webp') center / 100% 100% no-repeat; mask: url('script-mask.webp') center / 100% 100% no-repeat; }
 
-      /* ── 每個分頁開頭：花卉＋小名牌 ── */
-      .band { position: relative; display: grid; place-items: center; height: 136px; }
-      .band--scripture, .band--hymns, .band--photo, .outro { background-image: url('floral.webp'); background-color: var(--dark); }
-      .band--scripture { background-size: 560px auto; background-position: 62% 78%; }
-      .band--hymns { background-size: 520px auto; background-position: 50% 3%; }
-      .band--photo { background-size: 560px auto; background-position: 30% 96%; }
-      .plaque { position: relative; padding: 15px 30px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); color: var(--wine); font-size: 25px; font-weight: 600; line-height: 1.4; letter-spacing: 0.24em; text-indent: 0.24em; white-space: nowrap; }
-      .plaque::before, .plaque::after { content: ''; position: absolute; pointer-events: none; border: solid var(--gold); }
-      .plaque::before { inset: 5px; border-width: 2px; }
-      .plaque::after { inset: 9px; border-width: 1px; }
-      .sheet { position: relative; padding: 14px var(--g) 44px; background: var(--paper); border-top: 3px solid var(--gold); }
-      .sheet::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid var(--gold); }
-      .sheet--last { flex: 1; padding-bottom: calc(var(--nav) + var(--safe) + 44px); }
+      /* ── 名字、We’re married!、日期 ── */
+      .lockup { display: inline-grid; justify-items: stretch; }
+      .names { display: flex; align-items: center; justify-content: center; gap: 0.62em; font: 500 1.375rem/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); white-space: nowrap; }
+      .names span { margin-right: -0.3em; }
+      .names .ic-cross { flex: none; width: 0.66em; height: 0.95em; fill: var(--orn); }
+      .married { position: relative; margin-top: 0.9rem; padding: 0.6rem 0 0.62rem; text-align: center; font: 500 1rem/1.5 var(--tc); letter-spacing: 0.4em; text-indent: 0.4em; color: var(--ink); }
+      .married::before, .married::after { content: ''; position: absolute; left: 0; right: 0; height: 5.5px; border: 0 solid var(--wine); }
+      .married::before { top: 0; border-width: 2.5px 0 0.75px; }
+      .married::after { bottom: 0; border-width: 0.75px 0 2.5px; }
+      .date { margin-top: 0.85rem; text-align: center; font: 700 0.9375rem/1 var(--tc); letter-spacing: 0.36em; text-indent: 0.36em; color: var(--ink); font-variant-numeric: lining-nums; }
 
-      /* ── 禮拜程序 ── */
-      .step { display: grid; grid-template-columns: 52px 1fr; }
-      .step__no { padding-top: 21px; font: italic 700 34px/1 var(--en); font-feature-settings: 'lnum'; color: var(--wine); }
-      .step__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 17px; border-bottom: 1px solid var(--line); }
-      .step:last-child .step__in { border: 0; }
-      .step h3 { font-size: 26px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; }
-      .step__what { font-size: clamp(16px, 4.45vw, 18px); line-height: 1.55; }
-      .step__who { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-      .step__topic { margin: 4px 0 6px; font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--wine); }
-      .step__topic > span { display: block; }
-      .step__topic > span + span { margin-left: -0.5em; }
-      .go { flex: none; width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #f7ecd4; background: var(--wine); box-shadow: inset 0 0 0 3px var(--wine), inset 0 0 0 4px rgba(216, 184, 119, 0.65); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-indent: 0.08em; }
-      .go svg { width: 24px; height: 24px; }
-      a:active .go, .after:active { background: var(--wine-deep); }
-      .after { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; margin-top: 14px; color: #f7ecd4; background: var(--wine); box-shadow: inset 0 0 0 3px var(--wine), inset 0 0 0 4px rgba(216, 184, 119, 0.65); font-size: 19px; font-weight: 600; letter-spacing: 0.06em; }
-      .after svg { width: 26px; height: 26px; }
+      .motto { text-align: center; color: var(--ink); }
+      .motto__zh { font: 700 1rem/1.6 var(--tc); letter-spacing: 0.06em; }
+      .motto__en { margin-top: 0.15rem; font: 500 0.875rem/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); text-wrap: balance; }
+      .motto cite { display: block; margin-top: 0.5rem; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.16em; text-indent: 0.16em; }
 
-      /* ── 讀經 ── */
-      .readers { padding: 14px 0 4px; text-align: center; color: var(--ink-2); }
-      .passage { padding: 22px 0 10px; }
-      .passage + .passage { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 34px; }
-      .passage h3 { margin-bottom: 14px; padding-left: 34px; font-size: 21px; font-weight: 600; line-height: 1.5; letter-spacing: 0.06em; color: var(--wine); }
-      .passage h3 span { margin: 0 0.12em; }
-      .verse { position: relative; padding-left: 34px; font-size: clamp(22px, 6.15vw, 25px); line-height: 1.72; letter-spacing: 0.02em; }
-      .verse + .verse { margin-top: 14px; }
-      .verse sup { position: absolute; left: 0; top: 0; font: italic 700 21px/1 var(--en); font-feature-settings: 'lnum'; color: var(--gold-ink); translate: 0 0.5em; }
+      .cue { position: absolute; z-index: 2; left: 50%; bottom: calc(0.7rem + var(--safe-b)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.8rem; font: 500 0.75rem/1 var(--tc); letter-spacing: 0.3em; text-indent: 0.3em; color: var(--ink-2); white-space: nowrap; }
+      .cue .ic { width: 1.3rem; height: 1.3rem; animation: cue 2.2s ease-in-out 1.6s 3; }
+      @keyframes cue { 50% { transform: translateY(5px); } }
+
+      /* ── 拱窗（油畫）── */
+      .arch { position: relative; aspect-ratio: var(--ar); }
+      .arch img { position: absolute; left: var(--ix); right: var(--ix); top: var(--iy); bottom: var(--iy); width: calc(100% - 2 * var(--ix)); height: calc(100% - 2 * var(--iy)); object-fit: cover; border-radius: 50% 50% 0 0 / var(--ry) var(--ry) 0 0; background: #2a1a14; }
+      .arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: url(#g-foil); }
+      .arch__o { stroke-width: 1.5; }
+      .arch__i { stroke-width: 0.75; }
+
+      /* ── 頂部章節列：捲過封面才出現 ── */
+      .bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: calc(var(--bar) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: center; background: var(--bar-bg); border-bottom: 1px solid var(--bar-line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateY(-102%); transition: transform 0.35s ease; }
+      html:not(.js) .bar { display: none; }
+      .bar-on .bar { transform: none; }
+      .bar a, .bar button { -webkit-tap-highlight-color: transparent; }
+      .bar__home { display: grid; place-items: center; width: 40px; height: 100%; }
+      .bar__home .ic { width: 10px; height: 15px; fill: var(--orn); }
+      .bar a[data-ch] { position: relative; display: grid; place-items: center; height: 100%; padding: 0 clamp(6px, 2.4vw, 13px); font: 700 15px/1 var(--tc); letter-spacing: 0.22em; text-indent: 0.22em; color: var(--bar-ink); transition: color 0.2s; }
+      .bar a[aria-current] { color: var(--bar-on); }
+      .bar a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 9px; width: 22px; height: 2px; margin-left: -11px; background: var(--foil); }
+      .bar__size { flex: none; margin-left: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--bar-line); border-radius: 99px; background: none; font: 700 13px/1 var(--tc); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--bar-ink); cursor: pointer; }
+      .bar__size[aria-pressed='true'] { background: var(--bar-on); border-color: var(--bar-on); color: var(--bg); }
+
+      /* ── 章節 ── */
+      .ch { position: relative; scroll-margin-top: calc(var(--bar) - 1px); }
+      .sheet { position: relative; max-width: var(--col); margin: 0 auto; padding: 4rem var(--pad) 3.5rem; }
+
+      /* 章節標題：中文粗體＋英文斜體＋細線＋葉 */
+      .sh { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.35rem 0.7rem; margin-bottom: 2rem; }
+      .sh h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
+      .sh__zh { font: 700 1.875rem/1.25 var(--tc); letter-spacing: 0.08em; color: var(--title); }
+      .sh__en { font: italic 500 1.3rem/1.2 var(--cg); color: var(--title); }
+      .sh__end { flex: 1 1 3.5rem; display: flex; align-items: center; gap: 0.3rem; padding-bottom: 0.55rem; }
+      .sh__end i { flex: 1; height: 1px; background: var(--rule-2); }
+      .sh__end .ic { flex: none; width: 1.7rem; height: 0.63rem; fill: var(--orn); }
+
+      /* 主婚人與同工 */
+      .hosts { margin-bottom: 2.25rem; }
+      .hosts dt { margin-bottom: 0.3rem; font: 700 0.8125rem/1.4 var(--tc); letter-spacing: 0.2em; color: var(--ink-2); }
+      .hosts dd { font: 700 1.1875rem/1.6 var(--tc); letter-spacing: 0.06em; color: var(--ink); white-space: nowrap; }
+      .hosts small { margin-left: 0.4em; font: 500 0.8125rem/1 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
+      .hosts__parents { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+      .hosts__staff { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.75rem; padding-top: 1.1rem; }
+      .hosts__staff small { display: block; margin: 0.15rem 0 0; }
+
+      /* 禮拜程序 */
+      .steps { border-top: 1px solid var(--rule-2); }
+      .step { border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--bar) + 1.5rem); }
+      .step:last-child { border-bottom-color: var(--rule-2); }
+      .step__in { display: grid; grid-template-columns: 2.3rem 1fr auto; grid-template-areas: 'no name who' '. what what'; align-items: baseline; column-gap: 0.5rem; padding: 0.95rem 0 1rem; }
+      .step--go .step__in { grid-template-areas: 'no name who' '. more more'; transition: background 0.2s; }
+      .step__more { grid-area: more; display: flex; align-items: center; gap: 0.6rem; }
+      .step__more .step__what { min-width: 0; }
+      a.step__in:active { background: var(--press); }
+      .step__no { grid-area: no; font: italic 700 1.3rem/1 var(--cg); color: var(--num); }
+      .step__name { grid-area: name; font: 700 1.25rem/1.4 var(--tc); letter-spacing: 0.36em; color: var(--ink); white-space: nowrap; }
+      .step__who { grid-area: who; justify-self: end; text-align: right; font: 500 0.9375rem/1.5 var(--tc); letter-spacing: 0.06em; color: var(--ink-2); }
+      .step__what { grid-area: what; margin-top: 0.2rem; font: 500 1rem/1.6 var(--tc); letter-spacing: 0.04em; color: var(--ink); }
+      .step__what .ic-note { display: inline-block; width: 0.95em; height: 0.95em; margin: 0 0.35em 0 -0.05em; vertical-align: -0.12em; fill: var(--orn); }
+      .step__go { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.1rem; height: 1.9rem; margin-top: 0.2rem; padding: 0 0.5rem 0 0.75rem; border: 1px solid var(--rule-2); border-radius: 99px; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
+      .step__go .ic { width: 0.95rem; height: 0.95rem; }
+
+      /* 攝影留念 */
+      .photo { margin-top: 3rem; }
+      .photo h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.7rem; font: 700 1.1875rem/1.5 var(--tc); letter-spacing: 0.08em; color: var(--title); }
+      .photo h3 .en { font: italic 500 1.1rem/1 var(--cg); letter-spacing: 0; }
+      .photo li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.7rem 0 0.72rem; border-top: 1px solid var(--rule); }
+      .photo li b { width: 1rem; font: italic 700 1.45rem/1 var(--cg); color: var(--num); }
+      .photo li span { font: 500 1.0625rem/1.5 var(--tc); letter-spacing: 0.08em; }
+
+      /* 詩歌 */
+      .song-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: -0.5rem 0 2.75rem; }
+      .song-index a { display: block; padding-top: 0.55rem; border-top: 1px solid var(--rule-2); }
+      .song-index b { display: block; font: italic 700 1.5rem/1 var(--cg); color: var(--num); }
+      .song-index span { display: block; margin-top: 0.35rem; font: 700 0.875rem/1.4 var(--tc); letter-spacing: 0.16em; color: var(--ink); }
+      .song-index small { display: block; font: 500 0.75rem/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); word-break: normal; }
+      .song { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.3rem; scroll-margin-top: calc(var(--bar) + 1.25rem); }
+      .song + .song { margin-top: 3.75rem; }
+      .song__no { grid-row: 1 / span 2; padding-top: 0.15rem; font: italic 700 2.7rem/0.9 var(--cg); color: var(--num); }
+      .song__head h3 { font: 700 1.375rem/1.45 var(--tc); letter-spacing: 0.1em; color: var(--title); }
+      .song__head h3 i { display: inline-block; margin-left: 0.15rem; font: italic 500 1.15rem/1.2 var(--cg); letter-spacing: 0; }
+      .song__meta { margin-top: 0.1rem; font: 500 0.875rem/1.6 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
+      .song__meta i { margin: 0 0.3em; opacity: 0.6; }
+      .lyrics { grid-column: 2; margin-top: 1.15rem; font: 500 1.25rem/1.9 var(--tc); letter-spacing: 0.07em; color: var(--ink); }
+      .lyrics p + p { margin-top: 0.6rem; }
+      .lyrics p.gap { margin-top: 1.5rem; }
+      .lyrics p > span, .lyrics p > b { display: block; }
+      .lyrics b { font: 700 1.33rem/1.7 var(--cg); letter-spacing: 0.1em; color: var(--title); }
+      .lyrics span b { font-size: 1.07em; line-height: 1; color: inherit; }
+      .song .back { grid-column: 2; }
+
+      /* 讀經 */
+      .sheet > .run { margin-bottom: 1.6rem; }
+      .readers { margin: -0.9rem 0 2rem; font: 500 0.9375rem/1.6 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
+      .readers i { margin: 0 0.25em; opacity: 0.6; }
+      .passage + .passage { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+      .passage h3 { margin-bottom: 1rem; font: 700 1.125rem/1.5 var(--tc); letter-spacing: 0.1em; color: var(--title); }
+      .passage h3 i { display: inline-block; margin-left: 0.3rem; font: italic 500 1.05rem/1.2 var(--cg); letter-spacing: 0; color: var(--ink-2); }
+      .verse { position: relative; padding-left: 1.6rem; font: 500 1.1875rem/1.9 var(--tc); letter-spacing: 0.06em; color: var(--ink); }
+      .verse + .verse { margin-top: 0.75rem; }
+      .verse sup { position: absolute; left: 0; top: 0.62em; font: italic 700 0.95rem/1 var(--cg); color: var(--ink-3); }
       .verse > span { display: block; }
 
-      /* ── 詩歌 ── */
-      .sheet--hymns { padding-top: 5px; }
-      .seg { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 calc(var(--g) * -1); padding: 0 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
-      .seg a { display: grid; place-items: center; height: 58px; font-size: 20px; font-weight: 600; letter-spacing: 0.14em; text-indent: 0.14em; color: var(--ink-2); }
-      .seg a[aria-current] { color: var(--wine); box-shadow: inset 0 -4px 0 var(--wine); }
-      .js .song:not(.is-on) { display: none; }
-      .song { padding-top: 18px; scroll-margin-top: 67px; }
-      .song__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
-      .song h3 { font-size: 23px; font-weight: 600; line-height: 1.5; letter-spacing: 0.04em; color: var(--wine); }
-      .song__head i { font: italic 700 20px/1.3 var(--en); color: var(--gold-ink); }
-      .lyrics { margin-top: 12px; font-size: clamp(24px, 6.7vw, 27px); font-weight: 600; line-height: 1.55; letter-spacing: 0.02em; }
-      .lyrics p > span, .lyrics p > b { display: block; }
-      .lyrics p + p { margin-top: 9px; }
-      .lyrics p + .gap { margin-top: 22px; }
-      .lyrics b { font: 700 1.16em/1.34 var(--en); letter-spacing: 0; color: var(--wine); }
-      .lyrics span b { color: inherit; line-height: 1; }
+      /* 回程序表 */
+      .back { justify-self: start; display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 1.75rem; padding: 0.5rem 0.95rem 0.5rem 0.65rem; border: 1px solid var(--rule); border-radius: 99px; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
+      .back .ic { width: 1rem; height: 1rem; }
 
-      /* ── 攝影留念 ── */
-      .lead { padding: 20px 0 8px; text-align: center; font-size: 23px; font-weight: 600; letter-spacing: 0.1em; }
-      .photo li { display: flex; align-items: center; gap: 8px; min-height: 72px; border-bottom: 1px solid var(--line); font-size: 25px; font-weight: 600; letter-spacing: 0.06em; }
-      .photo li:last-child { border: 0; }
-      .photo b { width: 44px; font: italic 700 38px/1 var(--en); font-feature-settings: 'lnum'; color: var(--wine); }
-      .outro { padding: 64px 0 calc(var(--nav) + var(--safe) + 64px); background-size: cover; background-position: 50% 100%; }
-      .thanks { padding-inline: 22px; }
-      .thanks h2 { font: italic 700 34px/1.12 var(--en); color: var(--wine); margin-bottom: 20px; }
-      .thanks p { font-size: 18px; line-height: 1.95; }
-      .thanks p > span { display: block; }
-      .thanks .thanks__en { margin-top: 14px; font: italic 700 19px/1.4 var(--en); color: var(--gold-ink); }
-      .thanks__sign { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; font: 22px/1.4 'Names', var(--tc); letter-spacing: 0.16em; color: var(--wine); }
-      .thanks__sign > span { display: inline; margin-right: -0.16em; }
-      .thanks__sign .cross { width: auto; height: 16px; color: var(--gold); }
+      /* 謝詞 */
+      .thanks__title { font: italic 700 2.6rem/1.02 var(--cg); color: var(--title); }
+      .thanks__text { margin-top: 1.6rem; font: 500 1.0625rem/2.05 var(--tc); letter-spacing: 0.1em; color: var(--ink); }
+      .thanks__text > span { display: block; }
+      .thanks__en { margin-top: 1.3rem; font: italic 500 1.25rem/1.45 var(--cg); color: var(--ink-2); text-wrap: balance; }
+      .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 1.25rem/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
+      .thanks__sign .ic { width: 0.62rem; height: 0.9rem; fill: var(--orn); }
+      .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
+      .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); }
+      .ch--end .sheet { padding-bottom: 3.5rem; }
 
-      /* ── 底部分頁 ── */
-      .tabs { position: fixed; z-index: 10; bottom: 0; left: 50%; width: min(100%, var(--col)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 6px var(--safe); background: var(--wine-deep); box-shadow: 0 -1px 0 rgba(206, 173, 110, 0.4); }
-      .tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: var(--nav); color: #cdb69c; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0.1em; text-indent: 0.1em; }
-      .tabs svg { width: 27px; height: 27px; }
-      .tabs a[aria-current] { color: #f2d493; }
-      .tabs a[aria-current]::before { content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; background: #d8b877; }
-      .tabs a[aria-current] { --fill: 0.3; }
-
-      @media (min-width: 600px) {
-        html { background: linear-gradient(rgba(16, 8, 6, 0.55), rgba(16, 8, 6, 0.55)), url('floral.webp') center / cover fixed, var(--dark); }
-        .app { box-shadow: 0 0 60px rgba(0, 0, 0, 0.7); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
       }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+      /* ═════════ A 象牙拱窗：紙本＋燙金，油畫只在拱窗裡 ═════════ */
+      .t-a .backdrop { background: var(--paper); }
+      .t-a .backdrop::after { content: ''; position: absolute; inset: 0; background: url('grain-light.webp') 0 0 / 200px; mix-blend-mode: multiply; opacity: 0.9; }
+      .t-a .cover { position: relative; display: flex; flex-direction: column; align-items: center; min-height: var(--vh); padding: 1.1rem 0 5.5rem; }
+      .corner { position: absolute; width: clamp(30px, 9vw, 40px); aspect-ratio: 90 / 32.4; }
+      .corner .ic { width: 100%; height: 100%; fill: var(--orn); }
+      .corner--tl { top: 1.05rem; left: 0.85rem; }
+      .corner--tr { top: 1.05rem; right: 0.85rem; transform: scaleX(-1); }
+      .corner--bl { bottom: 1.1rem; left: 0.85rem; }
+      .corner--br { bottom: 1.1rem; right: 0.85rem; transform: scaleX(-1); }
+      .t-a .cover > .run { height: clamp(11px, 3.2vw, 14px); }
+      .arch--cover { width: min(56vw, 15rem, calc(var(--vh) * 0.3)); margin-top: 1.6rem; }
+      .t-a .script { width: min(92vw, 27rem); margin-top: 0.4rem; }
+      .t-a .lockup { margin-top: 1.1rem; }
+      .t-a .married::before, .t-a .married::after { border-image: var(--foil) 1; }
+      .t-a .cover .motto { margin-top: 2.2rem; padding: 0 var(--pad); }
+      .t-a .ch + .ch .sheet::before { content: ''; position: absolute; top: 0; left: var(--pad); right: var(--pad); height: 1px; background: var(--rule); }
+      .t-a .coda { display: grid; justify-items: center; padding: 1rem 0 calc(4.5rem + var(--safe-b)); }
+      .arch--coda { width: min(36vw, 8.5rem); }
+
+      /* ═════════ B 油畫疊紙：油畫鋪滿，內容在一張張象牙紙上 ═════════
+         照 Haley 12/11 在 Figma 2208:2 改的版本：章節列與謝詞改 C 款墨綠、油畫不壓暗、
+         封面卡換角花＋結婚感恩禮拜、程序與詩歌紙卡滿版、框線改實色金 */
+      .t-b {
+        --bg: #1d1210;
+        --bar-bg: rgba(12, 29, 20, 0.96);
+        --bar-line: rgba(206, 173, 110, 0.26);
+        --bar-ink: rgba(239, 230, 214, 0.6);
+        --bar-on: #e3c98f;
+      }
+      .t-b .bar__size[aria-pressed='true'] { color: #0f2318; }
+      .t-b .backdrop { background: url('paint-bg.webp') center / cover, var(--lqip) center / cover, #1d1210; }
+
+      /* 封面：卡片在畫面中間略偏下（Figma 844 高時卡片頂 162） */
+      .t-b .cover { position: relative; display: flex; flex-direction: column; align-items: center; min-height: var(--vh); padding: 1.5rem 0 4.75rem; }
+      .t-b .cover::before { content: ''; flex: 69 1 0; }
+      .t-b .cover::after { content: ''; flex: 31 1 0; }
+      .t-b .cue { color: #f6efe3; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 7px rgba(0, 0, 0, 0.7)); }
+      .card { position: relative; background: url('grain-light.webp') 0 0 / 200px, var(--paper); background-blend-mode: multiply; box-shadow: 0 1.25rem 3rem rgba(10, 4, 2, 0.55), 0 0.2rem 0.6rem rgba(10, 4, 2, 0.3); }
+      .card::before, .card::after, .t-b .sheet::before { content: ''; position: absolute; pointer-events: none; }
+      .card--cover { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2.25rem; width: min(88vw, 23.5rem); padding: 21px 20px 21.5px; overflow: hidden; }
+      .card--cover::before { inset: 0.5rem; border: 2px solid #b8975b; }
+      .card--cover::after { inset: 0.8rem; border: 1px solid #ccab6d; }
+      .card--cover > * { position: relative; z-index: 1; }
+      .card__row { align-self: stretch; display: flex; align-items: center; justify-content: space-between; height: 12px; color: var(--wine); }
+      .card__row--end { height: 10.5px; }
+      .ic-orn2 { flex: none; width: 31.5px; height: 10.5px; }
+      .ic-xthin { flex: none; width: 8.47px; height: 12px; }
+      .card .fx { transform: scaleX(-1); }
+      .card .fy { transform: scaleY(-1); }
+      .card .fxy { transform: rotate(180deg); }
+      .t-b .script { align-self: stretch; width: auto; margin: 0 -2.125rem; }
+      .t-b .lockup { display: grid; width: min(13.25rem, 100%); }
+      .t-b .names { gap: 1.2em; font: 700 min(1.125rem, 6.4vw)/1.75rem var(--tc); letter-spacing: 0.389em; }
+      .t-b .names span { margin-right: -0.389em; }
+      .t-b .names .ic-cross { fill: #b8975b; }
+      .t-b .married { margin-top: 0.75rem; padding: calc(5.5px + 0.25rem) 0; font: 900 0.75rem/1.5rem var(--tc); letter-spacing: 0.4167em; text-indent: 0.4167em; }
+      .t-b .married::before { border-width: 2px 0 1px; }
+      .t-b .married::after { border-width: 1px 0 2px; }
+      .t-b .date { margin-top: 0.75rem; font: 500 0.625rem/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
+      .service { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 0.45rem; color: #1f3329; white-space: nowrap; }
+      .service__t { flex: none; margin-right: -0.5em; font: 600 0.875rem/1.75rem var(--tc); letter-spacing: 0.5em; }
+      .service__end { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; color: #b8975b; }
+      .service__end i { flex: 0 1 auto; width: 1.25rem; min-width: 4px; height: 0.5px; background: currentColor; }
+      .ic-leaf2 { flex: none; width: 23.69px; height: 12px; }
+      .service .fx { transform: scaleX(-1); }
+
+      /* 程序、詩歌：紙卡滿版；讀經：左右留一點油畫 */
+      .t-b .ch { padding: 0; }
+      .t-b #scripture { padding: 0 0.6rem; }
+      .t-b .ch + .ch { margin-top: 2.5rem; }
+      .t-b .sheet { background: url('grain-light.webp') 0 0 / 200px, var(--paper); background-blend-mode: multiply; box-shadow: 0 1rem 2.6rem rgba(10, 4, 2, 0.5), 0 0.15rem 0.5rem rgba(10, 4, 2, 0.25); padding: 3.4rem calc(var(--pad) + 0.45rem) 3.25rem; }
+      .t-b .sheet::before { inset: 1.05rem; border: 1px solid #b8975b; }
+      .t-b #scripture .sheet { padding: 1.6rem calc(var(--pad) - 0.15rem) 3.25rem; }
+      .t-b #scripture .sheet::before { inset: 0.45rem; }
+      .t-b #order .sh { margin-bottom: 1rem; }
+      .t-b #order .sh__end .ic, .t-b #hymns .sh__end .ic { fill: rgba(138, 42, 50, 0.45); }
+      .t-b .step__what .ic-note { fill: var(--wine); }
+
+      /* 謝詞：C 款墨綠結尾（實色金、奶油字、油畫從下緣淡入、在文字後面） */
+      .t-b .ch.ch--end { margin-top: 4.05rem; padding: 0; background: #0f2318; --title: #b8975b; --ink: #efe6d6; --ink-2: rgba(239, 230, 214, 0.72); }
+      .t-b .ch--end .sheet { z-index: 1; background: none; box-shadow: none; padding: 4rem 2.25rem 3.5rem; }
+      .t-b .ch--end .sheet::before { content: none; }
+      .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: #b8975b; }
+      .t-b .thanks__leaf { right: 2.25rem; }
+      .t-b .coda { position: relative; height: 185.5px; margin-top: -30px; }
+      .t-b .coda__paint { position: absolute; inset: auto 0 0; height: 400px; background: url('paint-bottom.webp') 100% 100% / max(100%, 546px) auto no-repeat; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); }
+
+      /* ═════════ C 墨綠燙金：墨綠絨面＋燙金字，油畫從上下緣淡入 ═════════ */
+      .t-c {
+        --bg: #0f2318;
+        --ink: #efe6d6;
+        --ink-2: rgba(239, 230, 214, 0.72);
+        --ink-3: rgba(222, 196, 140, 0.62);
+        --rule: rgba(206, 173, 110, 0.22);
+        --rule-2: rgba(206, 173, 110, 0.48);
+        --title: #dcc289;
+        --num: #d6b878;
+        --script: var(--foil);
+        --leaf-mask: url('leaf.svg');
+        --press: rgba(206, 173, 110, 0.08);
+        --bar-bg: rgba(12, 29, 20, 0.9);
+        --bar-line: rgba(206, 173, 110, 0.26);
+        --bar-ink: rgba(239, 230, 214, 0.6);
+        --bar-on: #e3c98f;
+      }
+      .t-c .backdrop { background: radial-gradient(130% 60% at 50% 0%, #1b3a2b 0%, rgba(27, 58, 43, 0) 70%), radial-gradient(120% 50% at 50% 100%, #163326 0%, rgba(22, 51, 38, 0) 70%), #0f2318; }
+      .t-c .backdrop::after { content: ''; position: absolute; inset: 0; background: url('grain-dark.webp') 0 0 / 200px; mix-blend-mode: screen; opacity: 0.55; }
+      .t-c .sh__zh, .t-c .names span, .t-c .date, .t-c .thanks__title, .t-c .song__no, .t-c .step__no, .t-c .photo li b, .t-c .song-index b, .t-c .motto__zh, .t-c .motto cite { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .t-c .married::before, .t-c .married::after { border-image: var(--foil) 1; }
+      .t-c .cover { position: relative; display: flex; flex-direction: column; align-items: center; min-height: var(--vh); padding: 1.3rem 0 5.25rem; overflow: hidden; }
+      .cover__paint { position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: min(calc(var(--vh) * 0.5), 32rem); background: url('paint-top.webp') center 35% / cover, var(--lqip) center / cover; -webkit-mask: linear-gradient(#000 0%, #000 38%, rgba(0, 0, 0, 0.35) 72%, transparent 100%); mask: linear-gradient(#000 0%, #000 38%, rgba(0, 0, 0, 0.35) 72%, transparent 100%); }
+      .cover__paint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(8, 20, 13, 0.62), rgba(8, 20, 13, 0) 28%), radial-gradient(70% 45% at 50% 92%, rgba(10, 26, 17, 0.9), rgba(10, 26, 17, 0) 100%); }
+      .t-c .cover > .run { color: #e6cd94; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+      .t-c .script { width: min(94vw, 27.5rem); margin-top: calc(var(--vh) * 0.2); filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)); }
+      .t-c .lockup { margin-top: 1.1rem; }
+      .t-c .names .ic-cross { fill: url(#g-foil); }
+      .t-c .cover .motto { margin-top: 2.2rem; padding: 0 var(--pad); }
+      .t-c .motto__en { color: rgba(239, 230, 214, 0.7); }
+      .t-c .cue { color: rgba(239, 230, 214, 0.65); }
+      .t-c .step__go { color: #e6cd94; }
+      .t-c .lyrics b { color: #dcc289; }
+      .t-c .lyrics span b { color: inherit; }
+      .t-c .ch + .ch .sheet::before { content: ''; position: absolute; top: 0; left: 50%; width: 2.6rem; height: 0.95rem; margin-left: -1.3rem; background: var(--foil); -webkit-mask: var(--leaf-mask) center / contain no-repeat; mask: var(--leaf-mask) center / contain no-repeat; }
+      .t-c .coda { position: relative; height: min(calc(var(--vh) * 0.62), 30rem); margin-top: -2rem; }
+      .coda__paint { position: absolute; inset: 0; background: url('paint-bottom.webp') center 60% / cover; -webkit-mask: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.45) 30%, #000 70%); mask: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.45) 30%, #000 70%); }
+      .seal { position: absolute; left: 50%; top: 18%; width: 7.5rem; height: auto; margin-left: -3.75rem; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+
+      @media (min-width: 640px) {
+        .t-a .backdrop { box-shadow: inset 0 0 12rem rgba(120, 90, 60, 0.12); }
+      }
+
+      /* ── 很窄的畫面：小手機，或 Android 把系統字放大後（可用寬度會縮到 280–330px）── */
+      @media (max-width: 359px) {
+        .corner--tl, .corner--tr { display: none; } /* A 款上方角花讓位給英文小標 */
+      }
+      @media (max-width: 330px) {
+        .bar__home { width: 30px; }
+        .bar a[data-ch] { padding: 0 5px; font-size: 14px; letter-spacing: 0.14em; text-indent: 0.14em; }
+        .bar__size { margin-left: 3px; padding: 0 8px; }
+        .t-b #scripture { padding: 0 0.35rem; }
+        .t-b .names { gap: 0.9em; letter-spacing: 0.28em; }
+        .t-b .names span { margin-right: -0.28em; }
+      }
     </style>
+    <script>try { if (localStorage.getItem('program-size') === 'lg') document.documentElement.classList.add('lg'); } catch (e) {}</script>
   </head>
-  <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-order" viewBox="0 0 28 28"><path class="f" d="M5.6 5.2 7.9 7.5 5.6 9.8 3.3 7.5ZM5.6 11.7 7.9 14 5.6 16.3 3.3 14ZM5.6 18.2 7.9 20.5 5.6 22.8 3.3 20.5Z" /><path d="M12.4 7.5h12M12.4 14h12M12.4 20.5h12" /></symbol>
-      <symbol id="i-book" viewBox="0 0 28 28"><path class="f" d="M14 7.6C11.4 5.7 7.8 5 3.4 5.2v15.6c4.4-.2 8 .5 10.6 2.4 2.6-1.9 6.2-2.6 10.6-2.4V5.2C20.2 5 16.6 5.7 14 7.6Z" /><path d="M14 7.6v15.6M19.3 9.4v6.8M17 11.7h4.6" /></symbol>
-      <symbol id="i-note" viewBox="0 0 28 28"><ellipse class="f" cx="7.5" cy="21" rx="3.1" ry="2.6" /><ellipse class="f" cx="19.9" cy="18.6" rx="3.1" ry="2.6" /><path d="M10.6 21V7.2L23 4.8v13.8M10.6 11.6 23 9.2" /></symbol>
-      <symbol id="i-camera" viewBox="0 0 28 28"><path class="f" d="M3.4 10.2c0-1.1.9-2 2-2h3.3l1.9-2.9h6.8l1.9 2.9h3.3c1.1 0 2 .9 2 2v10.4c0 1.1-.9 2-2 2H5.4c-1.1 0-2-.9-2-2Z" /><circle cx="14" cy="15.1" r="4.3" /></symbol>
+  <body style="--lqip:url('data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwCdMoADTrjxk35heV6YgVAA/uv1bRDFqFsYmjmb4a5AiwGPzU4xW+omIOkvyiVpmptLM31wAA==')">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-foil" x1="0" y1="0" x2="1" y2=".55">
+          <stop offset="0" stop-color="#8a6630"/><stop offset=".2" stop-color="#c9a464"/><stop offset=".34" stop-color="#f0dda6"/><stop offset=".5" stop-color="#b48b48"/><stop offset=".66" stop-color="#e2c88d"/><stop offset=".82" stop-color="#9a7434"/><stop offset="1" stop-color="#d4b878"/>
+        </linearGradient>
+      </defs>
+      <symbol id="i-orn" viewBox="0 0 90.15 32.38"><path d="M72.8189 14.9883C73.1627 16.0279 73.6047 17.0324 74.1389 17.9883C74.9053 19.1321 75.255 20.5046 75.1294 21.8757C75.0038 23.2467 74.4104 24.5328 73.4489 25.5183C72.5319 26.6497 71.259 27.4375 69.8373 27.7534C68.4156 28.0693 66.9288 27.8948 65.6189 27.2583C64.3796 26.6469 63.3892 25.6264 62.8153 24.3692C62.2414 23.112 62.119 21.6952 62.4689 20.3583C62.8297 19.1919 63.3878 18.096 64.1189 17.1183C64.8389 16.0983 65.6489 15.3483 67.1189 16.0683C67.9131 16.3327 68.7564 16.416 69.5869 16.3122C70.4175 16.2084 71.2143 15.92 71.9189 15.4683L72.8189 14.9883Z"/><path d="M65.2007 13.9378C64.5564 13.4187 64.0264 12.7719 63.644 12.0382C63.2616 11.3044 63.0351 10.4995 62.9788 9.67395C62.9224 8.84845 63.0374 8.02021 63.3166 7.24129C63.5957 6.46236 64.0329 5.74959 64.6007 5.14776C65.621 3.87118 67.1033 3.04819 68.7263 2.85725C70.3492 2.66631 71.9821 3.12281 73.2707 4.12776C74.5285 5.20798 75.3072 6.74239 75.4365 8.39532C75.5659 10.0482 75.0352 11.6851 73.9607 12.9478C73.4574 13.5974 72.829 14.1396 72.1126 14.5423C71.3962 14.945 70.6064 15.2 69.7898 15.2923C68.9731 15.3846 68.1463 15.3122 67.3581 15.0796C66.5699 14.847 65.8363 14.4587 65.2007 13.9378Z"/><path d="M82.3567 17.9884C81.6457 18.8453 80.6922 19.4672 79.6214 19.7724C78.5506 20.0775 77.4125 20.0518 76.3567 19.6984H76.0267C75.1252 18.8722 74.5218 17.7715 74.3103 16.5672C74.0987 15.3628 74.2908 14.1224 74.8567 13.0384C75.3967 12.1984 75.8467 11.1184 76.6267 10.6684C77.0746 10.3265 77.5859 10.0769 78.1309 9.93397C78.676 9.79106 79.244 9.7577 79.802 9.83582C80.3601 9.91395 80.8971 10.102 81.3819 10.3891C81.8668 10.6762 82.2899 11.0567 82.6267 11.5084C83.3349 12.4544 83.6948 13.6158 83.6456 14.7965C83.5964 15.9772 83.1411 17.1046 82.3567 17.9884Z"/><path d="M76.6888 9.55811C76.2388 8.05811 75.7888 6.55811 75.4588 5.26811C75.3158 4.74775 75.3158 4.19846 75.4588 3.67811C75.925 2.66331 76.6805 1.80876 77.6305 1.22169C78.5805 0.634614 79.6827 0.341148 80.7988 0.378107C81.8219 0.402695 82.8103 0.753621 83.6199 1.37967C84.4294 2.00571 85.0177 2.87411 85.2988 3.85811C85.6032 4.94729 85.5712 6.10304 85.2072 7.17375C84.8431 8.24447 84.164 9.18016 83.2588 9.85811C83.1267 9.95486 82.9748 10.0212 82.814 10.0523C82.6532 10.0834 82.4875 10.0786 82.3288 10.0381C81.5119 9.47385 80.5619 9.13273 79.5726 9.04854C78.5834 8.96435 77.5893 9.14 76.6888 9.55811Z"/><path d="M84.5493 13.3684C84.1729 12.6764 83.8324 11.9655 83.5293 11.2384C83.5025 11.0941 83.5103 10.9454 83.552 10.8046C83.5937 10.6638 83.6682 10.5349 83.7693 10.4284C84.3693 9.70843 85.0593 9.04843 85.6893 8.38843C86.0583 9.23104 86.1467 10.17 85.9414 11.0666C85.7361 11.9633 85.2481 12.7703 84.5493 13.3684Z"/><path d="M58.2679 12.9781C57.4892 15.583 55.8363 17.8397 53.5879 19.3681C51.3421 20.9342 48.7653 21.9609 46.0579 22.3681C43.2115 22.8486 40.2862 22.3629 37.7479 20.9881C36.3553 20.2294 35.2495 19.0356 34.5994 17.5892C33.9494 16.1427 33.7907 14.5232 34.1479 12.9781C34.4109 12.2043 34.8398 11.4973 35.4046 10.9065C35.9695 10.3158 36.6566 9.85557 37.4179 9.55813C38.1846 9.23085 39.0284 9.1276 39.8514 9.26034C40.6744 9.39309 41.4429 9.75639 42.0679 10.3081C43.1351 11.3222 43.8053 12.6839 43.9579 14.1481C44.163 15.5196 44.0291 16.9204 43.5679 18.2281C43.1285 19.5306 42.4093 20.7212 41.4609 21.7163C40.5125 22.7113 39.3578 23.4868 38.0779 23.9881C35.5137 24.9886 32.6809 25.0629 30.0679 24.1981C27.4248 23.2561 25.1255 21.5421 23.4679 19.2781C22.6524 18.1547 21.9586 16.948 21.3979 15.6781C20.8879 14.5381 20.3779 13.3981 19.7779 12.3181C18.7838 10.2765 17.122 8.63591 15.0679 7.66813C12.9931 6.79167 10.6971 6.582 8.49785 7.06813C7.46868 7.18396 6.47427 7.51002 5.57633 8.02608C4.67838 8.54214 3.89605 9.23719 3.27785 10.0681C2.91375 11.0261 2.73065 12.0433 2.73785 13.0681C2.77577 13.6399 2.88667 14.2045 3.06785 14.7481L3.45785 15.4981L3.78785 16.0081C4.45678 16.7615 5.39311 17.2242 6.39785 17.2981C6.91268 17.3063 7.42229 17.1939 7.88591 16.9699C8.34953 16.7459 8.7543 16.4165 9.06785 16.0081C9.36237 15.5888 9.52537 15.0913 9.53607 14.5791C9.54676 14.0668 9.40468 13.5629 9.12792 13.1317C8.85116 12.7004 8.45227 12.3614 7.98209 12.1577C7.5119 11.9541 6.99172 11.895 6.48785 11.9881L6.33785 11.7181C6.9851 11.3733 7.73623 11.2776 8.44929 11.4489C9.16235 11.6203 9.78794 12.0469 10.2079 12.6481C10.6973 13.2525 10.9815 13.997 11.0192 14.7738C11.057 15.5506 10.8463 16.3192 10.4179 16.9681C10.0135 17.6335 9.463 18.198 8.80808 18.619C8.15317 19.0401 7.41101 19.3065 6.63785 19.3981C5.84072 19.4661 5.03838 19.3589 4.28698 19.0843C3.53558 18.8097 2.85329 18.3741 2.28785 17.8081C1.94439 17.514 1.65942 17.1578 1.44785 16.7581C1.23925 16.4656 1.05846 16.1543 0.907854 15.8281C0.519894 15.1443 0.236742 14.406 0.0678541 13.6381C-0.022618 12.8909 -0.022618 12.1354 0.0678541 11.3881C0.131114 10.5691 0.302606 9.7621 0.577854 8.98813C1.22074 7.53114 2.32853 6.3284 3.72785 5.56813C4.98087 4.81168 6.34881 4.26451 7.77785 3.94813C10.6427 3.28066 13.6477 3.57589 16.3279 4.78813C18.976 6.11534 21.0925 8.30588 22.3279 10.9981C22.9279 12.2281 23.4379 13.4581 23.9179 14.6581C24.2873 15.8175 24.7802 16.9339 25.3879 17.9881C26.6639 20.0174 28.4825 21.649 30.6379 22.6981C32.8624 23.7239 35.3941 23.8633 37.7179 23.0881C38.8736 22.6832 39.9169 22.0097 40.7617 21.1231C41.6066 20.2365 42.229 19.1621 42.5779 17.9881C42.9758 16.895 43.0371 15.7076 42.7537 14.5793C42.4702 13.451 41.8552 12.4335 40.9879 11.6581C39.3679 10.4581 36.8479 12.0781 36.5479 13.8181C36.4401 14.8073 36.6207 15.8065 37.0678 16.6954C37.5149 17.5842 38.2095 18.3249 39.0679 18.8281C41.1208 19.9083 43.4575 20.3274 45.7579 20.0281C48.2303 19.9494 50.6435 19.2519 52.7766 17.9993C54.9098 16.7466 56.6946 14.979 57.9678 12.8581L58.2679 12.9781Z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 43.24 16"><path d="M19.6495 9.10444C20.9242 8.94592 22.2066 8.85615 23.491 8.83553V8.64346C21.9928 8.39376 20.5138 8.10564 19.0156 7.89436C16.4191 7.66328 14.0147 6.43008 12.3121 4.45618C11.5302 3.59734 10.9814 2.55253 10.7179 1.42137C14.0216 3.16927 17.3253 3.34214 20.4562 6.85714C21.3168 7.53766 22.3334 7.99314 23.4142 8.18247C24.3076 8.43303 25.2332 8.54955 26.1609 8.52821L32.2113 8.41297C31.0389 7.86329 29.8328 7.38855 28.6002 6.9916C27.2941 6.58824 25.9112 6.33854 24.6435 5.83914L24.2401 5.76231C22.8966 5.14891 21.6109 4.41607 20.3986 3.57263C19.7387 3.08903 19.1333 2.53516 18.593 1.92077C18.324 1.64318 18.0738 1.34801 17.8439 1.03721C17.7095 0.845138 17.383 0 17.2869 0C20.2065 1.13325 22.6651 1.78631 25.3349 2.95798C26.5788 3.61892 27.718 4.46038 28.7155 5.45498C29.3342 6.12797 30.0865 6.66442 30.9244 7.03001C32.2423 7.81501 33.6394 8.45882 35.0924 8.95078C36.0336 9.10444 37.0132 9.39256 38.0312 9.66147C37.2245 8.43217 36.6483 7.27971 35.2077 6.81873C33.5353 6.30247 31.9044 5.66038 30.3289 4.89796C28.4583 3.99343 26.8903 2.56556 25.8151 0.787515C27.1597 1.15246 28.389 1.40216 29.6567 1.78631C31.8899 2.3672 33.8973 3.6051 35.419 5.33974C36.533 6.7419 37.4934 8.2593 38.5498 9.69988C38.7644 9.98504 39.0317 10.2263 39.3373 10.4106C40.3938 11.0828 41.4886 11.6975 42.5258 12.3313C43.563 12.9652 43.3902 13.4454 42.5258 14.0408C41.431 13.2533 40.3553 12.4658 39.2605 11.7359C38.9523 11.559 38.5957 11.485 38.2425 11.5246H37.7239C36.9796 11.689 36.3069 12.0859 35.8031 12.6579C34.7831 13.7276 33.536 14.5547 32.1537 15.078C31.1382 15.4165 30.0739 15.5852 29.0036 15.5774C27.9128 15.6425 26.8182 15.5909 25.7383 15.4238C26.7816 15.387 27.7826 15.0015 28.581 14.3289C29.042 13.9256 29.4262 13.4262 29.8872 13.0036C31.0225 11.99 32.3975 11.2826 33.8823 10.9484C35.1083 10.6125 36.4019 10.6125 37.6278 10.9484C36.1946 10.2532 34.6566 9.79896 33.0756 9.60384C32.1406 9.36669 31.1513 9.47585 30.2905 9.91116C30.1753 10.1993 30.0792 10.4874 29.9448 10.7755C29.7161 11.321 29.4123 11.8317 29.042 12.2929C28.1708 13.4473 26.9706 14.3109 25.5993 14.7703C24.228 15.2297 22.7497 15.2633 21.3589 14.8667C22.7261 13.4989 24.2624 12.3113 25.9304 11.3325C27.3352 10.7982 28.6966 10.156 30.0024 9.41177C28.7516 9.21848 27.473 9.31731 26.2667 9.70052C25.0604 10.0837 23.9592 10.7409 23.0492 11.6206C22.3229 12.4116 21.5534 13.1618 20.7443 13.8679C19.2133 15.1145 17.3354 15.859 15.3661 16C15.9616 15.2701 16.4226 14.6555 16.9412 14.0792C18.5554 12.1306 20.808 10.8171 23.2989 10.3721C24.0169 10.1941 24.7126 9.9364 25.3733 9.60384C24.6009 9.51975 23.8216 9.51975 23.0492 9.60384C21.6257 9.57026 20.2076 9.79143 18.8619 10.2569L16.1729 11.6783C15.9745 11.7616 15.8099 11.9092 15.7054 12.0972C15.6009 12.2853 15.5626 12.503 15.5966 12.7155C15.626 13.3255 15.4785 13.9311 15.1718 14.4593C14.8651 14.9875 14.4123 15.4158 13.8679 15.6927C13.7123 15.8178 13.5234 15.8943 13.3246 15.9129C13.1258 15.9314 12.926 15.8911 12.7499 15.7969C12.5739 15.7028 12.4294 15.5589 12.3345 15.3833C12.2396 15.2077 12.1984 15.008 12.2161 14.8091C12.1895 14.3486 12.2615 13.8877 12.4271 13.4571C12.5927 13.0265 12.8482 12.6362 13.1765 12.3121C13.6951 11.7551 14.2905 11.2557 15.0972 11.5822C15.1741 11.5246 15.3661 11.5246 15.3661 11.5246L18.132 9.89196C17.6929 9.79352 17.2383 9.78533 16.7958 9.86787C16.3534 9.95041 15.9324 10.122 15.5582 10.3721C14.1176 11.0636 12.6963 11.7743 11.2173 12.2929C9.2407 13.1204 7.07913 13.4055 4.95558 13.1188C3.08887 12.8977 1.34713 12.0673 0 10.7563H1.15246C2.53541 10.7563 3.91837 10.7563 5.30132 10.7563C7.35654 10.7563 9.43097 10.7563 11.467 11.102C12.7726 11.1178 14.0522 10.7359 15.1357 10.0072C14.8546 9.92514 14.564 9.87994 14.2713 9.87275C12.6579 9.60384 11.0444 9.60384 9.43097 9.37335C7.31944 9.12985 5.32082 8.29043 3.66867 6.95318C2.15238 5.68559 1.00469 4.03372 0.345738 2.17047L0.998799 2.43938C4.18727 4.36014 7.39496 4.36014 10.6026 8.04802C11.8703 9.5078 14.0216 9.33493 15.904 9.21969"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 30 43"><path d="M17.4688 13.2041H29.5625V18.5791H17.4688V43H12.0938V18.5791H0V13.2041H12.0938V0H17.4688V13.2041Z"/></symbol>
+      <symbol id="i-orn2" viewBox="0 0 31.5 10.5"><path d="M26.3349 6.13318C26.45 6.48112 26.5979 6.8173 26.7767 7.1372C27.0332 7.51998 27.1502 7.97934 27.1082 8.43819C27.0661 8.89704 26.8676 9.32747 26.5458 9.65727C26.2389 10.0359 25.8129 10.2996 25.3371 10.4053C24.8613 10.511 24.3637 10.4526 23.9253 10.2396C23.5105 10.035 23.1791 9.69344 22.987 9.2727C22.7949 8.85196 22.754 8.37781 22.8711 7.93037C22.9918 7.54002 23.1786 7.17326 23.4233 6.84603C23.6643 6.50467 23.9354 6.25366 24.4273 6.49463C24.6931 6.58312 24.9753 6.61101 25.2533 6.57627C25.5312 6.54152 25.7979 6.44502 26.0337 6.29382L26.3349 6.13318Z"/><path d="M23.83 5.2311C23.6074 5.05179 23.4243 4.82839 23.2922 4.57492C23.1601 4.32146 23.0819 4.04341 23.0624 3.75826C23.043 3.47311 23.0827 3.18702 23.1791 2.91795C23.2755 2.64889 23.4266 2.40268 23.6227 2.19479C23.9751 1.75383 24.4871 1.46955 25.0478 1.40359C25.6084 1.33764 26.1724 1.49532 26.6175 1.84246C27.052 2.21559 27.321 2.74562 27.3657 3.31659C27.4103 3.88755 27.2271 4.45296 26.8559 4.88913C26.682 5.11353 26.465 5.30082 26.2175 5.43991C25.97 5.57901 25.6972 5.6671 25.4151 5.69898C25.133 5.73086 24.8474 5.70588 24.5752 5.62552C24.3029 5.54516 24.0495 5.41104 23.83 5.2311Z"/><path d="M29.9704 7.0586C29.7333 7.3443 29.4154 7.55163 29.0584 7.65338C28.7014 7.75513 28.322 7.74653 27.9699 7.62872L27.8483 7.56693C27.5478 7.29148 27.3582 6.98628 27.2877 6.58476C27.2171 6.18323 27.2812 5.76965 27.4698 5.40826C27.6499 5.1282 27.7999 4.76813 28.06 4.6181C28.2093 4.50411 28.3798 4.42089 28.5615 4.37324C28.7432 4.32559 28.9326 4.31447 29.1186 4.34051C29.3047 4.36656 29.4837 4.42926 29.6454 4.52498C29.807 4.6207 29.9481 4.74754 30.0604 4.89816C30.2965 5.21354 30.4165 5.60077 30.4001 5.99441C30.3837 6.38805 30.2319 6.76395 29.9704 7.0586Z"/><path d="M28.1647 3.6175C28.0071 3.09205 27.8495 2.56659 27.7339 2.1147C27.6838 1.93242 27.6838 1.74001 27.7339 1.55772C27.8972 1.20224 28.1618 0.90289 28.4946 0.697236C28.8274 0.491583 29.2135 0.388781 29.6045 0.401728C29.9629 0.410341 30.3091 0.533271 30.5927 0.752576C30.8763 0.971881 31.0824 1.27608 31.1808 1.62078C31.2874 2.00232 31.2763 2.40718 31.1487 2.78226C31.0212 3.15733 30.7833 3.4851 30.4662 3.72259C30.4199 3.75648 30.3667 3.77971 30.3104 3.79061C30.2541 3.80152 30.196 3.79982 30.1404 3.78564C29.8543 3.58798 29.5215 3.46849 29.1749 3.439C28.8284 3.40951 28.4802 3.47104 28.1647 3.6175Z"/><path d="M30.9227 5.23406C30.7856 4.98192 30.6616 4.72288 30.5511 4.45797C30.5413 4.40537 30.5442 4.3512 30.5594 4.2999C30.5746 4.24861 30.6017 4.20164 30.6385 4.16284C30.8572 3.9005 31.1086 3.66003 31.3381 3.41955C31.4726 3.72656 31.5048 4.06866 31.43 4.39537C31.3552 4.72209 31.1774 5.01611 30.9227 5.23406Z"/><path d="M21.3461 5.09195C21.0624 6.04105 20.4602 6.86332 19.6409 7.4202C18.8227 7.99083 17.8838 8.3649 16.8973 8.51328C15.8602 8.68836 14.7943 8.51135 13.8695 8.01046C13.3621 7.73401 12.9592 7.29904 12.7223 6.77202C12.4855 6.245 12.4277 5.65491 12.5578 5.09195C12.6536 4.80999 12.8099 4.55238 13.0157 4.33713C13.2215 4.12189 13.4719 3.95422 13.7492 3.84584C14.0286 3.72659 14.3361 3.68897 14.6359 3.73734C14.9358 3.78571 15.2158 3.91808 15.4435 4.11911C15.8324 4.48858 16.0766 4.98473 16.1322 5.51825C16.2069 6.01795 16.1581 6.52835 15.9901 7.00483C15.83 7.47942 15.5679 7.91321 15.2224 8.27577C14.8768 8.63833 14.4561 8.92086 13.9897 9.10354C13.0555 9.46807 12.0233 9.49513 11.0712 9.18006C10.1082 8.8368 9.27043 8.21229 8.66644 7.38741C8.36934 6.97809 8.11652 6.5384 7.91222 6.07572C7.7264 5.66035 7.54057 5.24498 7.32196 4.85147C6.95977 4.1076 6.35428 3.50982 5.60583 3.1572C4.84986 2.83786 4.0133 2.76146 3.21199 2.93859C2.837 2.98079 2.47468 3.09959 2.14751 3.28762C1.82033 3.47566 1.53528 3.7289 1.31004 4.03166C1.17737 4.38071 1.11066 4.75135 1.11328 5.12474C1.1271 5.33307 1.16751 5.53878 1.23352 5.73686L1.37562 6.01013L1.49586 6.19596C1.73959 6.47044 2.08075 6.63906 2.44684 6.66598C2.63442 6.66896 2.8201 6.62801 2.98902 6.54639C3.15795 6.46478 3.30543 6.34477 3.41968 6.19596C3.52699 6.04318 3.58637 5.86191 3.59027 5.67526C3.59417 5.4886 3.5424 5.30501 3.44156 5.14789C3.34072 4.99077 3.19538 4.86723 3.02407 4.79303C2.85275 4.71882 2.66322 4.69731 2.47963 4.73123L2.42498 4.63286C2.66081 4.50723 2.93449 4.47234 3.1943 4.53477C3.45411 4.5972 3.68205 4.75264 3.83504 4.97171C4.01337 5.19191 4.11692 5.46319 4.13068 5.74621C4.14443 6.02923 4.06769 6.30928 3.91156 6.54574C3.76423 6.78816 3.56365 6.99386 3.32503 7.14726C3.0864 7.30067 2.81599 7.39774 2.53428 7.43113C2.24384 7.45588 1.9515 7.41686 1.67772 7.31679C1.40394 7.21672 1.15534 7.05802 0.949323 6.8518C0.82418 6.74463 0.720348 6.61484 0.643261 6.46923C0.567253 6.36266 0.501381 6.24921 0.446507 6.13037C0.305151 5.8812 0.201982 5.61222 0.140446 5.33243C0.107482 5.06015 0.107482 4.78489 0.140446 4.51262C0.163495 4.2142 0.22598 3.92016 0.326269 3.63816C0.560509 3.10729 0.964141 2.66906 1.474 2.39205C1.93055 2.11643 2.42897 1.91706 2.94965 1.80179C3.99349 1.55859 5.08837 1.66616 6.06492 2.10785C7.02981 2.59143 7.80096 3.38957 8.25107 4.37052C8.46969 4.81868 8.65551 5.26684 8.8304 5.70407C8.96503 6.1265 9.14459 6.53327 9.36601 6.91739C9.83094 7.65678 10.4936 8.25125 11.2789 8.63352C12.0894 9.00726 13.0119 9.05807 13.8586 8.77562C14.2797 8.62806 14.6598 8.38268 14.9676 8.05965C15.2755 7.73661 15.5022 7.34513 15.6293 6.91739C15.7744 6.51908 15.7967 6.08645 15.6934 5.67534C15.5901 5.26423 15.366 4.8935 15.05 4.611C14.4598 4.17376 13.5416 4.76403 13.4323 5.39801C13.393 5.75842 13.4588 6.12248 13.6217 6.44636C13.7846 6.77023 14.0377 7.0401 14.3504 7.22345C15.0984 7.61702 15.9498 7.76974 16.788 7.66068C17.6889 7.63201 18.5681 7.37784 19.3454 6.92144C20.1226 6.46504 20.7729 5.82098 21.2368 5.04823L21.3461 5.09195Z"/></symbol>
+      <symbol id="i-xthin" viewBox="0 0 8.47 12"><path d="M4.23506 1.10294V11.0294M1.05859 4.08088H7.41154" fill="none" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round"/></symbol>
+      <symbol id="i-leaf2" viewBox="0 0 23.69 12"><path d="M10.7732 4.99173C11.4721 4.90482 12.1752 4.8556 12.8794 4.8443L12.8794 4.73899C12.058 4.60209 11.2471 4.44412 10.4257 4.32828C9.00213 4.20159 7.68387 3.52546 6.75038 2.44323C6.3217 1.97235 6.02078 1.39951 5.87631 0.779326C7.68764 1.73765 9.49898 1.83243 11.2155 3.7596C11.6874 4.13271 12.2448 4.38244 12.8373 4.48625C13.3271 4.62362 13.8347 4.6875 14.3432 4.6758L17.6605 4.61262C17.0177 4.31125 16.3564 4.05096 15.6807 3.83332C14.9646 3.61217 14.2063 3.47527 13.5113 3.20146L13.2901 3.15934C12.5535 2.82303 11.8486 2.42124 11.1839 1.9588C10.8221 1.69366 10.4902 1.38999 10.194 1.05313C10.0465 0.900939 9.90933 0.739106 9.78332 0.568706C9.7096 0.463396 9.53057 3.13508e-05 9.47792 3.13462e-05C11.0786 0.621361 12.4266 0.979416 13.8904 1.62181C14.5724 1.98418 15.197 2.44553 15.7439 2.99084C16.0831 3.35982 16.4956 3.65394 16.9549 3.85438C17.6775 4.28477 18.4435 4.63776 19.2402 4.90749C19.7562 4.99173 20.2933 5.1497 20.8514 5.29713C20.4091 4.62315 20.0932 3.99129 19.3034 3.73854C18.3864 3.45549 17.4923 3.10345 16.6285 2.68544C15.6029 2.18951 14.7432 1.40665 14.1537 0.431803C14.8909 0.631893 15.5648 0.768796 16.2599 0.979417C17.4843 1.2979 18.5849 1.9766 19.4192 2.92766C20.03 3.69642 20.5565 4.52837 21.1358 5.3182C21.2534 5.47454 21.4 5.60682 21.5675 5.70784C22.1467 6.07643 22.747 6.41342 23.3157 6.76095C23.8843 7.10847 23.7896 7.37174 23.3157 7.69821C22.7154 7.26643 22.1257 6.83466 21.5254 6.43448C21.3564 6.3375 21.1609 6.29692 20.9673 6.31864L20.6829 6.31864C20.2748 6.40877 19.906 6.62637 19.6298 6.93997C19.0706 7.52648 18.3868 7.97993 17.6289 8.26688C17.0722 8.45244 16.4887 8.54495 15.9018 8.54069C15.3038 8.57634 14.7036 8.5481 14.1116 8.45644C14.6836 8.43629 15.2324 8.22494 15.6702 7.85617C15.9229 7.63502 16.1335 7.36121 16.3863 7.12953C17.0087 6.5738 17.7626 6.18598 18.5767 6.00271C19.2488 5.81857 19.9581 5.81857 20.6303 6.00271C19.8444 5.62158 19.0012 5.37252 18.1344 5.26554C17.6218 5.13552 17.0794 5.19537 16.6074 5.43404C16.5442 5.592 16.4916 5.74997 16.4179 5.90793C16.2925 6.20698 16.1259 6.48702 15.9229 6.73988C15.4452 7.37277 14.7872 7.84629 14.0353 8.09816C13.2835 8.35003 12.473 8.36846 11.7105 8.15104C12.4601 7.40111 13.3024 6.74994 14.2169 6.21333C14.9871 5.92037 15.7335 5.56828 16.4494 5.16023C15.7636 5.05426 15.0626 5.10844 14.4013 5.31855C13.7399 5.52865 13.1361 5.88897 12.6372 6.3713C12.239 6.80495 11.8171 7.21628 11.3735 7.60343C10.5341 8.28689 9.50449 8.69507 8.42481 8.77237C8.75128 8.37219 9.00402 8.0352 9.28836 7.71927C10.1734 6.65087 11.4084 5.93074 12.7741 5.68678C13.1677 5.58916 13.5492 5.44787 13.9115 5.26554C13.488 5.21943 13.0607 5.21943 12.6372 5.26554C11.8567 5.24713 11.0793 5.36839 10.3415 5.62359L8.86712 6.40289C8.75837 6.44859 8.66811 6.52949 8.61083 6.6326C8.55354 6.73572 8.53254 6.85509 8.55119 6.97156C8.56729 7.30604 8.4864 7.63804 8.31825 7.92763C8.1501 8.21722 7.90186 8.45205 7.60339 8.60387C7.51808 8.67246 7.41449 8.71444 7.30551 8.72461C7.19652 8.73477 7.08695 8.71266 6.99043 8.66104C6.89391 8.60941 6.8147 8.53054 6.76266 8.43424C6.71061 8.33795 6.68803 8.22848 6.69773 8.11945C6.68318 7.86694 6.72261 7.61423 6.81341 7.37816C6.9042 7.14209 7.04427 6.92809 7.22428 6.75041C7.50862 6.44501 7.83508 6.17121 8.27738 6.35023C8.3195 6.31864 8.42481 6.31864 8.42481 6.31864L9.94128 5.42351C9.70049 5.36954 9.45125 5.36504 9.20868 5.4103C8.96611 5.45556 8.73525 5.54962 8.53012 5.68678C7.7403 6.0659 6.961 6.45554 6.15011 6.73988C5.06641 7.19356 3.88128 7.34988 2.717 7.19272C1.69354 7.07145 0.738595 6.61619 5.33509e-07 5.8974L0.631862 5.8974C1.39009 5.8974 2.14833 5.8974 2.90656 5.8974C4.03338 5.8974 5.17073 5.8974 6.28702 6.08696C7.00287 6.09559 7.7044 5.88623 8.29844 5.48669C8.14434 5.4417 7.98504 5.41692 7.82455 5.41297C6.93994 5.26554 6.05533 5.26554 5.17073 5.13917C4.01304 5.00566 2.91725 4.54543 2.01142 3.81226C1.18009 3.11727 0.550846 2.2116 0.189559 1.19004L0.547614 1.33747C2.29576 2.39057 4.05444 2.39057 5.81312 4.41253C6.50817 5.21288 7.68764 5.11811 8.71968 5.05492"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M8.6 6.3 20.4 3.4v12.2a3.3 2.7 0 1 1-1.9-2.4V7.6l-8 2v8.6a3.3 2.7 0 1 1-1.9-2.4Z"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14.5 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </svg>
+    <div class="backdrop" aria-hidden="true"></div>
 
-    <div class="app">
-      <main>
-        <section class="view is-on" id="order" aria-label="禮拜程序">
-          <div class="hero">
-            <div class="hero__bg"></div>
-            <header class="cover">
-              <div class="card">
-                <p class="cover__holy" lang="en">HOLY MATRIMONY</p>
-                <img class="cover__script" src="loved-to-love.webp" alt="Loved to love" width="900" height="478" />
-                <h1 class="cover__names" aria-label="蔡旻欣 與 邜航宣"><span>蔡 旻欣</span><svg class="cross" viewBox="0 0 30 43" aria-hidden="true"><path d="M17.4688 13.2041H29.5625V18.5791H17.4688V43H12.0938V18.5791H0V13.2041H12.0938V0H17.4688V13.2041Z"/></svg><span>邜 航宣</span></h1>
-                <p class="cover__date" lang="en"><span>SAT</span><span>DEC 12</span><span>2026</span></p>
-                <p class="cover__what">結婚感恩禮拜</p>
-                <p class="cover__when"><span class="i">上午九點三十分</span>　<span class="i">大甲靈糧堂</span></p>
-              </div>
-              <a class="cue" href="#order" aria-label="往下看禮拜程序"><svg viewBox="0 0 28 28"><path d="m6 10.5 8 8 8-8" /></svg></a>
-            </header>
-            <div class="card hosts">
-              <dl>
-                <div><dt>男方主婚人</dt><dd>蔡正洋 先生</dd><dd>王　粉 女士</dd></div>
-                <div><dt>女方主婚人</dt><dd>陳信華 女士</dd></div>
-              </dl>
-              <dl class="hosts__staff">
-                <div><dt>證婚</dt><dd>王銘智 牧師</dd></div>
-                <div><dt>司會</dt><dd>賴世達 實習傳道</dd></div>
-                <div><dt>司琴</dt><dd>高慶玟 姐妹</dd></div>
-              </dl>
-            </div>
-            <div class="band"><h2 class="plaque">禮拜程序</h2></div>
+    <nav class="bar" aria-label="章節">
+      <a class="bar__home" href="#top" aria-label="回到封面"><svg class="ic ic-cross" aria-hidden="true"><use href="#i-cross"/></svg></a>
+      <a href="#order" data-ch="order">程序</a>
+      <a href="#hymns" data-ch="hymns">詩歌</a>
+      <a href="#scripture" data-ch="scripture">讀經</a>
+      <a href="#thanks" data-ch="thanks">謝詞</a>
+      <button class="bar__size" type="button" aria-pressed="false" aria-label="字放大">大字</button>
+    </nav>
+
+    <main>
+      <header class="cover" id="top">
+          <div class="card card--cover">
+            <div class="card__row" aria-hidden="true"><svg class="ic ic-orn2" aria-hidden="true"><use href="#i-orn2"/></svg><svg class="ic ic-xthin" aria-hidden="true"><use href="#i-xthin"/></svg><svg class="ic ic-orn2 fx" aria-hidden="true"><use href="#i-orn2"/></svg></div>
+            <h1 class="script" role="img" aria-label="Loved to love — 蔡旻欣與邜航宣的婚禮程序單"></h1>
+            <div class="lockup">
+            <p class="names" aria-label="蔡旻欣 與 邜航宣"><span>蔡 旻欣</span><svg class="ic ic-cross" aria-hidden="true"><use href="#i-cross"/></svg><span>邜 航宣</span></p>
+            <p class="married" lang="en">We’re married!</p>
+            <p class="date" lang="en">2026·12·12</p>
           </div>
-          <div class="sheet sheet--last">
+            <p class="service"><span class="service__end" aria-hidden="true"><svg class="ic ic-leaf2" aria-hidden="true"><use href="#i-leaf2"/></svg><i></i></span><span class="service__t">結婚感恩禮拜</span><span class="service__end" aria-hidden="true"><i></i><svg class="ic ic-leaf2 fx" aria-hidden="true"><use href="#i-leaf2"/></svg></span></p>
+            <div class="card__row card__row--end" aria-hidden="true"><svg class="ic ic-orn2 fy" aria-hidden="true"><use href="#i-orn2"/></svg><svg class="ic ic-orn2 fxy" aria-hidden="true"><use href="#i-orn2"/></svg></div>
+          </div>
+          <a class="cue" href="#order"><span>往下看禮拜程序</span><svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </header>
+
+      <section class="ch" id="order" aria-labelledby="order-h">
+        <div class="sheet">
+          <header class="sh">
+            <h2 id="order-h"><span class="sh__zh">禮拜程序</span> <span class="sh__en" lang="en">Order of Service</span></h2>
+            <span class="sh__end" aria-hidden="true"><i></i><svg class="ic ic-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+          </header>
+          <div class="hosts">
+            <dl class="hosts__parents">
+              <div><dt>男方主婚人</dt><dd>蔡正洋<small>先生</small></dd><dd>王　粉<small>女士</small></dd></div>
+              <div><dt>女方主婚人</dt><dd>陳信華<small>女士</small></dd></div>
+            </dl>
+            <dl class="hosts__staff">
+              <div><dt>證婚</dt><dd>王銘智<small>牧師</small></dd></div>
+              <div><dt>司會</dt><dd>賴世達<small>實習傳道</small></dd></div>
+              <div><dt>司琴</dt><dd>高慶玟<small>姐妹</small></dd></div>
+            </dl>
+          </div>
+          <ol class="steps">
+              <li class="step" id="s01"><div class="step__in"><span class="step__no" aria-hidden="true">01</span><span class="step__name">宣召</span><span class="step__who"><span class="w">司會</span></span></div></li>
+              <li class="step" id="s02"><div class="step__in"><span class="step__no" aria-hidden="true">02</span><span class="step__name">進場</span><span class="step__who"><span class="w">司琴</span></span><span class="step__what"><span class="w">伴郎伴娘、新郎入場</span></span></div></li>
+              <li class="step" id="s03"><div class="step__in"><span class="step__no" aria-hidden="true">03</span><span class="step__name">新娘入場</span><span class="step__who"><span class="w">司琴</span></span></div></li>
+              <li class="step step--go" id="s04"><a class="step__in" href="#song-1"><span class="step__no" aria-hidden="true">04</span><span class="step__name">敬拜</span><span class="step__who"><span class="w">會眾</span></span><span class="step__more"><span class="step__what"><span class="w"><span class="nw"><svg class="ic ic-note" aria-hidden="true"><use href="#i-note"/></svg>Mighty</span> 祢愛有能力</span></span><span class="step__go">歌詞<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
+              <li class="step step--go" id="s05"><a class="step__in" href="#scripture"><span class="step__no" aria-hidden="true">05</span><span class="step__name">讀經</span><span class="step__who"><span class="w">陳亮瑋</span>　<span class="w">黃棉詩</span>　<span class="w">伉儷</span></span><span class="step__more"><span class="step__go">經文<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
+              <li class="step" id="s06"><div class="step__in"><span class="step__no" aria-hidden="true">06</span><span class="step__name">禱告</span><span class="step__who"><span class="w">郭憶琴</span>　<span class="w">師母</span></span></div></li>
+              <li class="step step--go" id="s07"><a class="step__in" href="#song-2"><span class="step__no" aria-hidden="true">07</span><span class="step__name">獻詩</span><span class="step__who"><span class="w">大甲靈糧堂</span><span class="w">社青</span></span><span class="step__more"><span class="step__what"><span class="w"><span class="nw"><svg class="ic ic-note" aria-hidden="true"><use href="#i-note"/></svg>好喜歡</span></span><span class="w">與你在一起</span></span><span class="step__go">歌詞<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
+              <li class="step" id="s08"><div class="step__in"><span class="step__no" aria-hidden="true">08</span><span class="step__name">勉勵</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span><span class="step__what"><span class="w">〈愛，是一場「航」向</span><span class="w">幸福的「欣」旅程〉</span></span></div></li>
+              <li class="step" id="s09"><div class="step__in"><span class="step__no" aria-hidden="true">09</span><span class="step__name">證婚</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span><span class="step__what"><span class="w">盟約、交換信物、宣告、</span><span class="w">揭紗、點燭</span></span></div></li>
+              <li class="step" id="s10"><div class="step__in"><span class="step__no" aria-hidden="true">10</span><span class="step__name">謝親恩</span><span class="step__who"><span class="w">新郎、</span><span class="w">新娘</span></span></div></li>
+              <li class="step step--go" id="s11"><a class="step__in" href="#song-3"><span class="step__no" aria-hidden="true">11</span><span class="step__name">唱詩</span><span class="step__who"><span class="w">會眾</span></span><span class="step__more"><span class="step__what"><span class="w"><span class="nw"><svg class="ic ic-note" aria-hidden="true"><use href="#i-note"/></svg>愛的真諦</span></span></span><span class="step__go">歌詞<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
+              <li class="step" id="s12"><div class="step__in"><span class="step__no" aria-hidden="true">12</span><span class="step__name">祝禱</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span></div></li>
+              <li class="step" id="s13"><div class="step__in"><span class="step__no" aria-hidden="true">13</span><span class="step__name">殿樂</span><span class="step__who"><span class="w">司琴</span></span><span class="step__what"><span class="w">新人退場</span></span></div></li>
+          </ol>
+          <div class="photo">
+            <h3>婚禮後請留步攝影留念 <span class="en" lang="en">Photo sessions</span></h3>
             <ol>
-              <li class="step"><span class="step__no" aria-hidden="true">01</span><div class="step__in"><div><h3>宣召</h3><p class="step__who">司會</p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">02</span><div class="step__in"><div><h3>進場</h3><p class="step__what"><span class="i">伴郎伴娘、</span><span class="i">新郎入場</span></p><p class="step__who">司琴</p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">03</span><div class="step__in"><div><h3>新娘入場</h3><p class="step__who">司琴</p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">04</span><a class="step__in" href="#song-1"><div><h3>敬拜</h3><p class="step__what">Mighty 祢愛有能力</p><p class="step__who">會眾</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
-              <li class="step"><span class="step__no" aria-hidden="true">05</span><a class="step__in" href="#scripture"><div><h3>讀經</h3><p class="step__who"><span class="i">陳亮瑋　</span><span class="i">黃棉詩　</span><span class="i">伉儷</span></p></div><span class="go"><svg aria-hidden="true"><use href="#i-book" /></svg>經文</span></a></li>
-              <li class="step"><span class="step__no" aria-hidden="true">06</span><div class="step__in"><div><h3>禱告</h3><p class="step__who"><span class="i">郭憶琴　</span><span class="i">師母</span></p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">07</span><a class="step__in" href="#song-2"><div><h3>獻詩</h3><p class="step__what">好喜歡與你在一起</p><p class="step__who">大甲靈糧堂社青</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
-              <li class="step"><span class="step__no" aria-hidden="true">08</span><div class="step__in"><div><h3>勉勵</h3><p class="step__topic"><span><span class="i">愛，</span><span class="i">是一場</span></span><span>「航」向幸福的「欣」旅程</span></p><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">09</span><div class="step__in"><div><h3>證婚</h3><p class="step__what"><span class="i">盟約、</span><span class="i">交換信物、</span><span class="i">宣告、</span><span class="i">揭紗、</span><span class="i">點燭</span></p><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">10</span><div class="step__in"><div><h3>謝親恩</h3><p class="step__who"><span class="i">新郎、</span><span class="i">新娘</span></p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">11</span><a class="step__in" href="#song-3"><div><h3>唱詩</h3><p class="step__what">愛的真諦</p><p class="step__who">會眾</p></div><span class="go"><svg aria-hidden="true"><use href="#i-note" /></svg>歌詞</span></a></li>
-              <li class="step"><span class="step__no" aria-hidden="true">12</span><div class="step__in"><div><h3>祝禱</h3><p class="step__who"><span class="i">王銘智　</span><span class="i">牧師</span></p></div></div></li>
-              <li class="step"><span class="step__no" aria-hidden="true">13</span><div class="step__in"><div><h3>殿樂</h3><p class="step__what">新人退場</p><p class="step__who">司琴</p></div></div></li>
-            </ol>
-            <a class="after" href="#photo"><svg aria-hidden="true"><use href="#i-camera" /></svg>婚禮後請留步攝影留念</a>
-          </div>
-        </section>
-
-        <section class="view" id="scripture" aria-label="讀經">
-          <div class="band band--scripture"><h2 class="plaque">讀經</h2></div>
-          <div class="sheet sheet--last">
-            <p class="readers">陳亮瑋　黃棉詩　伉儷</p>
-            <article class="passage">
-              <h3>傳道書四章<span>9-12</span>節</h3>
-              <p class="verse"><sup>9</sup><span>兩個人總比一個人好，</span><span>因為二人勞碌</span><span>同得美好的果效。</span></p>
-              <p class="verse"><sup>10</sup><span>若是跌倒，</span><span>這人可以扶起他的同伴；</span><span>若是孤身跌倒，</span><span>沒有別人扶起他來，</span><span>這人就有禍了。</span></p>
-              <p class="verse"><sup>11</sup><span><span class="i">再者，</span><span class="i">二人同睡就都暖和，</span></span><span>一人獨睡怎能暖和呢？</span></p>
-              <p class="verse"><sup>12</sup><span>有人攻勝孤身一人，</span><span>若有二人便能敵擋他；</span><span>三股合成的繩子</span><span>不容易折斷。</span></p>
-            </article>
-            <article class="passage">
-              <h3>哥林多前書十三章<span>4-8</span>節</h3>
-              <p class="verse"><sup>4</sup><span><span class="i">愛是恆久忍耐，</span><span class="i">又有恩慈；</span></span><span>愛是不嫉妒；</span><span><span class="i">愛是不自誇，</span><span class="i">不張狂，</span></span></p>
-              <p class="verse"><sup>5</sup><span>不做害羞的事，</span><span>不求自己的益處，</span><span>不輕易發怒，</span><span>不計算人的惡，</span></p>
-              <p class="verse"><sup>6</sup><span><span class="i">不喜歡不義，</span><span class="i">只喜歡真理；</span></span></p>
-              <p class="verse"><sup>7</sup><span><span class="i">凡事包容，</span><span class="i">凡事相信，</span></span><span><span class="i">凡事盼望，</span><span class="i">凡事忍耐。</span></span></p>
-              <p class="verse"><sup>8</sup><span>愛是永不止息。</span></p>
-            </article>
-          </div>
-        </section>
-
-        <section class="view" id="hymns" aria-label="詩歌">
-          <div class="band band--hymns"><h2 class="plaque">詩歌</h2></div>
-          <div class="sheet sheet--hymns sheet--last">
-            <nav class="seg" aria-label="選一首詩歌"><a href="#song-1">敬拜</a><a href="#song-2">獻詩</a><a href="#song-3">唱詩</a></nav>
-            <article class="song" id="song-1">
-              <header class="song__head"><h3>祢愛有能力</h3><i lang="en">Mighty</i><span>會眾</span></header>
-              <div class="lyrics">
-                <p><span><span class="i">祢在高處　</span><span class="i">大有能力</span></span><span><span class="i">萬物甦醒　</span><span class="i">來敬拜祢</span></span></p>
-                <p><span>祢的愛拯救我的心</span><span>祢的愛讓世界堅定</span></p>
-                <p class="gap"><b lang="en">Mighty is Your love</b><span>勝過了一切</span><span><span class="i">如洋海大浪　</span><span class="i">如眾水聲音</span></span></p>
-                <p class="gap"><b lang="en">Mighty is Your love</b><span><span class="i">超越了時空　</span><span class="i">覆蓋著地極</span></span><span><span class="i">祢愛有能力　</span><span class="i"><b lang="en">Mighty</b></span></span></p>
-              </div>
-            </article>
-            <article class="song" id="song-2">
-              <header class="song__head"><h3>好喜歡與你在一起</h3><i lang="en">I Really Love To Be With You</i><span>大甲靈糧堂社青</span></header>
-              <div class="lyrics">
-                <p><span>謝謝你牽著我手</span><span>高山低谷陪我走</span></p>
-                <p><span>從不放棄我</span><span><span class="i">真誠愛我　</span><span class="i">接納我</span></span></p>
-                <p><span><span class="i">一起做夢　</span><span class="i">一起笑</span></span><span>一起敬拜和禱告</span></p>
-                <p><span>一起慶賀每個生命的奇蹟</span></p>
-                <p class="gap"><span>好喜歡與你在一起</span><span><span class="i">分享生活　</span><span class="i">分享愛</span></span></p>
-                <p><span>沒有批判和論斷</span><span>心完全敞開</span></p>
-                <p><span>好喜歡與你在一起</span><span>像耶穌一樣地愛</span></p>
-                <p><span><span class="i">你我不孤單　</span><span class="i">這裡有愛</span></span></p>
-              </div>
-            </article>
-            <article class="song" id="song-3">
-              <header class="song__head"><h3>愛的真諦</h3><span>會眾</span></header>
-              <div class="lyrics">
-                <p><span>愛是恆久忍耐又有恩慈，</span><span>愛是不嫉妒，</span></p>
-                <p><span><span class="i">愛是不自誇、</span><span class="i">不張狂，</span></span><span>不做害羞的事，</span></p>
-                <p><span>不求自己的益處，</span><span>不輕易發怒，</span></p>
-                <p><span>不計算人家的惡，</span><span>不喜歡不義只喜歡真理，</span></p>
-                <p><span><span class="i">凡事包容、</span><span class="i">凡事相信、</span></span><span>凡事盼望，</span></p>
-                <p><span><span class="i">凡事忍耐、</span><span class="i">凡事要忍耐，</span></span><span>愛是永不止息。</span></p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="view" id="photo" aria-label="攝影留念">
-          <div class="band band--photo"><h2 class="plaque">攝影留念</h2></div>
-          <div class="sheet">
-            <p class="lead">婚禮後請留步</p>
-            <ol class="photo">
-              <li><b>1</b>雙方家長</li>
-              <li><b>2</b>雙方家長與牧者</li>
-              <li><b>3</b>男方朋友</li>
-              <li><b>4</b>女方朋友</li>
-              <li><b>5</b>教會弟兄姐妹</li>
+              <li><b aria-hidden="true">1</b><span>雙方家長</span></li>
+              <li><b aria-hidden="true">2</b><span>雙方家長與牧者</span></li>
+              <li><b aria-hidden="true">3</b><span>男方朋友</span></li>
+              <li><b aria-hidden="true">4</b><span>女方朋友</span></li>
+              <li><b aria-hidden="true">5</b><span>教會弟兄姐妹</span></li>
             </ol>
           </div>
-          <div class="outro">
-            <div class="card thanks">
-              <h2 lang="en">With love<br />&amp; blessings</h2>
-              <p><span>謝謝您來到我們的生命中，</span><span>使我們得以在神與眾人面前</span><span><span class="i">堅定盟約、</span><span class="i">同心同行。</span></span><span>願上帝賜福各位，</span><span>被愛與祝福環繞。</span><span><span class="i">願平安、</span><span class="i">喜樂與恩典，</span></span><span>常伴隨您往後的每一段旅程。</span></p>
-              <p class="thanks__en" lang="en">Thank you for celebrating<br />love with us.</p>
-              <p class="thanks__sign" aria-label="旻欣 與 航宣"><span>旻欣</span><svg class="cross" viewBox="0 0 30 43" aria-hidden="true"><path d="M17.4688 13.2041H29.5625V18.5791H17.4688V43H12.0938V18.5791H0V13.2041H12.0938V0H17.4688V13.2041Z"/></svg><span>航宣</span></p>
+        </div>
+      </section>
+
+      <section class="ch" id="hymns" aria-labelledby="hymns-h">
+        <div class="sheet">
+          <header class="sh">
+            <h2 id="hymns-h"><span class="sh__zh">詩歌</span> <span class="sh__en" lang="en">Hymns</span></h2>
+            <span class="sh__end" aria-hidden="true"><i></i><svg class="ic ic-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+          </header>
+          <nav class="song-index" aria-label="選一首詩歌">
+            <a href="#song-1"><b aria-hidden="true">1</b><span>敬拜</span><small>祢愛有能力</small></a>
+            <a href="#song-2"><b aria-hidden="true">2</b><span>獻詩</span><small>好喜歡與你在一起</small></a>
+            <a href="#song-3"><b aria-hidden="true">3</b><span>唱詩</span><small>愛的真諦</small></a>
+          </nav>
+          <article class="song" id="song-1" aria-labelledby="song-1-h">
+            <span class="song__no" aria-hidden="true">1</span>
+            <header class="song__head">
+              <h3 id="song-1-h">祢愛有能力 <i lang="en">Mighty</i></h3>
+              <p class="song__meta">敬拜<i aria-hidden="true">｜</i>會眾</p>
+            </header>
+            <div class="lyrics">
+              <p><span><span class="w">祢在高處</span>　<span class="w">大有能力</span></span><span><span class="w">萬物甦醒</span>　<span class="w">來敬拜祢</span></span></p>
+              <p><span><span class="w">祢的愛拯救我的心</span></span><span><span class="w">祢的愛讓世界堅定</span></span></p>
+              <p class="gap"><b lang="en">Mighty is Your love</b><span><span class="w">勝過了一切</span></span><span><span class="w">如洋海大浪</span>　<span class="w">如眾水聲音</span></span></p>
+              <p class="gap"><b lang="en">Mighty is Your love</b><span><span class="w">超越了時空</span>　<span class="w">覆蓋著地極</span></span><span><span class="w">祢愛有能力</span>　<span class="w"><b lang="en">Mighty</b></span></span></p>
             </div>
-          </div>
-        </section>
-      </main>
+            <a class="back" href="#s04"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up"/></svg>回禮拜程序</a>
+          </article>
+          <article class="song" id="song-2" aria-labelledby="song-2-h">
+            <span class="song__no" aria-hidden="true">2</span>
+            <header class="song__head">
+              <h3 id="song-2-h">好喜歡與你在一起 <i lang="en">I Really Love To Be With You</i></h3>
+              <p class="song__meta">獻詩<i aria-hidden="true">｜</i>大甲靈糧堂社青</p>
+            </header>
+            <div class="lyrics">
+              <p><span><span class="w">謝謝你牽著我手</span></span><span><span class="w">高山低谷陪我走</span></span></p>
+              <p><span><span class="w">從不放棄我</span></span><span><span class="w">真誠愛我</span>　<span class="w">接納我</span></span></p>
+              <p><span><span class="w">一起做夢</span>　<span class="w">一起笑</span></span><span><span class="w">一起敬拜和禱告</span></span></p>
+              <p><span><span class="w">一起慶賀每個生命的奇蹟</span></span></p>
+              <p class="gap"><span><span class="w">好喜歡與你在一起</span></span><span><span class="w">分享生活</span>　<span class="w">分享愛</span></span></p>
+              <p><span><span class="w">沒有批判和論斷</span></span><span><span class="w">心完全敞開</span></span></p>
+              <p><span><span class="w">好喜歡與你在一起</span></span><span><span class="w">像耶穌一樣地愛</span></span></p>
+              <p><span><span class="w">你我不孤單</span>　<span class="w">這裡有愛</span></span></p>
+            </div>
+            <a class="back" href="#s07"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up"/></svg>回禮拜程序</a>
+          </article>
+          <article class="song" id="song-3" aria-labelledby="song-3-h">
+            <span class="song__no" aria-hidden="true">3</span>
+            <header class="song__head">
+              <h3 id="song-3-h">愛的真諦</h3>
+              <p class="song__meta">唱詩<i aria-hidden="true">｜</i>會眾</p>
+            </header>
+            <div class="lyrics">
+              <p><span><span class="w">愛是恆久忍耐又有恩慈，</span></span><span><span class="w">愛是不嫉妒，</span></span></p>
+              <p><span><span class="w">愛是不自誇、</span><span class="w">不張狂，</span></span><span><span class="w">不做害羞的事，</span></span></p>
+              <p><span><span class="w">不求自己的益處，</span></span><span><span class="w">不輕易發怒，</span></span></p>
+              <p><span><span class="w">不計算人家的惡，</span></span><span><span class="w">不喜歡不義只喜歡真理，</span></span></p>
+              <p><span><span class="w">凡事包容、</span><span class="w">凡事相信、</span></span><span><span class="w">凡事盼望，</span></span></p>
+              <p><span><span class="w">凡事忍耐、</span><span class="w">凡事要忍耐，</span></span><span><span class="w">愛是永不止息。</span></span></p>
+            </div>
+            <a class="back" href="#s11"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up"/></svg>回禮拜程序</a>
+          </article>
+        </div>
+      </section>
 
-      <nav class="tabs" aria-label="程序單分頁">
-        <a href="#order"><svg aria-hidden="true"><use href="#i-order" /></svg>程序</a>
-        <a href="#scripture"><svg aria-hidden="true"><use href="#i-book" /></svg>讀經</a>
-        <a href="#hymns"><svg aria-hidden="true"><use href="#i-note" /></svg>詩歌</a>
-        <a href="#photo"><svg aria-hidden="true"><use href="#i-camera" /></svg>攝影</a>
-      </nav>
-    </div>
+      <section class="ch" id="scripture" aria-labelledby="scripture-h">
+        <div class="sheet">
+          
+          <header class="sh">
+            <h2 id="scripture-h"><span class="sh__zh">讀經</span> <span class="sh__en" lang="en">Scripture</span></h2>
+            <span class="sh__end" aria-hidden="true"><i></i><svg class="ic ic-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+          </header>
+          <p class="readers">讀經<i aria-hidden="true">｜</i><span class="w">陳亮瑋</span>　<span class="w">黃棉詩</span>　<span class="w">伉儷</span></p>
+          <article class="passage">
+            <h3>傳道書四章 9-12 節 <i lang="en">Ecclesiastes 4</i></h3>
+            <p class="verse"><sup>9</sup><span><span class="w">兩個人總比一個人好，</span></span><span><span class="w">因為二人勞碌</span></span><span><span class="w">同得美好的果效。</span></span></p>
+            <p class="verse"><sup>10</sup><span><span class="w">若是跌倒，</span></span><span><span class="w">這人可以扶起他的同伴；</span></span><span><span class="w">若是孤身跌倒，</span></span><span><span class="w">沒有別人扶起他來，</span></span><span><span class="w">這人就有禍了。</span></span></p>
+            <p class="verse"><sup>11</sup><span><span class="w">再者，</span><span class="w">二人同睡就都暖和，</span></span><span><span class="w">一人獨睡怎能暖和呢？</span></span></p>
+            <p class="verse"><sup>12</sup><span><span class="w">有人攻勝孤身一人，</span></span><span><span class="w">若有二人便能敵擋他；</span></span><span><span class="w">三股合成的繩子</span></span><span><span class="w">不容易折斷。</span></span></p>
+          </article>
+          <article class="passage">
+            <h3>哥林多前書十三章 4-8 節 <i lang="en">1 Corinthians 13</i></h3>
+            <p class="verse"><sup>4</sup><span><span class="w">愛是恆久忍耐，</span><span class="w">又有恩慈；</span></span><span><span class="w">愛是不嫉妒；</span></span><span><span class="w">愛是不自誇，</span><span class="w">不張狂，</span></span></p>
+            <p class="verse"><sup>5</sup><span><span class="w">不做害羞的事，</span></span><span><span class="w">不求自己的益處，</span></span><span><span class="w">不輕易發怒，</span></span><span><span class="w">不計算人的惡，</span></span></p>
+            <p class="verse"><sup>6</sup><span><span class="w">不喜歡不義，</span><span class="w">只喜歡真理；</span></span></p>
+            <p class="verse"><sup>7</sup><span><span class="w">凡事包容，</span><span class="w">凡事相信，</span></span><span><span class="w">凡事盼望，</span><span class="w">凡事忍耐。</span></span></p>
+            <p class="verse"><sup>8</sup><span><span class="w">愛是永不止息。</span></span></p>
+          </article>
+          <a class="back" href="#s05"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up"/></svg>回禮拜程序</a>
+        </div>
+      </section>
+
+      <section class="ch ch--end" id="thanks" aria-labelledby="thanks-h">
+        <div class="sheet">
+          <h2 class="thanks__title" id="thanks-h" lang="en">With love<br />&amp; blessings</h2>
+          <p class="thanks__text"><span><span class="w">謝謝您來到我們的生命中，</span></span><span><span class="w">使我們得以在神與眾人面前</span></span><span><span class="w">堅定盟約、</span><span class="w">同心同行。</span></span><span><span class="w">願上帝賜福各位，</span></span><span><span class="w">被愛與祝福環繞。</span></span><span><span class="w">願平安、</span><span class="w">喜樂與恩典，</span></span><span><span class="w">常伴隨您往後的每一段旅程。</span></span></p>
+          <p class="thanks__en" lang="en">Thank you for celebrating love with us.</p>
+          <p class="thanks__sign" aria-label="旻欣 與 航宣"><span>旻欣</span><svg class="ic ic-cross" aria-hidden="true"><use href="#i-cross"/></svg><span>航宣</span></p>
+          <span class="thanks__leaf" aria-hidden="true"><svg class="ic ic-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+        </div>
+        <div class="coda" aria-hidden="true"><div class="coda__paint"></div></div>
+      </section>
+    </main>
 
     <script>
-      // 底部分頁：一個分頁一個畫面，記住各自看到哪裡；沒有 JavaScript 時全部依序排成一頁
+      // 一頁到底：捲過封面才出現章節列、標出現在在哪一章；「大字」會記住；看詩歌、經文時螢幕不自動變暗
       (function () {
-        var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-        var views = all('.view'), tabs = all('.tabs a'), songs = all('.song'), segs = all('.seg a');
-        var seg = document.querySelector('.seg'), saved = {}, cur = 'order', wait = false, lock = null, timer;
-        document.documentElement.classList.add('js');
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var d = document, html = d.documentElement;
+        html.classList.add('js');
+        var cover = d.getElementById('top');
+        var links = [].slice.call(d.querySelectorAll('.bar [data-ch]'));
+        var chapters = links.map(function (a) { return d.getElementById(a.getAttribute('data-ch')); });
+        var size = d.querySelector('.bar__size');
+        var wait = false, lock = null, timer = null, reading = false;
 
-        function head(id) { return Math.round(document.querySelector('#' + id + ' .band').getBoundingClientRect().top + scrollY); }
-        function go(y, smooth) { scrollTo({ top: y, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); }
-        function on(list, test) { list.forEach(function (a) { test(a) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }
-        function pick(id) {
-          songs.forEach(function (s) { s.classList.toggle('is-on', s.id === id); });
-          on(segs, function (a) { return a.hash === '#' + id; });
-        }
-
-        // how：tap 點分頁或按鈕、seg 切換歌曲、back 上一頁
-        function open(hash, how) {
-          var id = hash.slice(1), song = /^song-[123]$/.test(id);
-          var next = song ? 'hymns' : /^(scripture|hymns|photo)$/.test(id) ? id : 'order', same = next === cur;
-          if (!same) saved[cur] = scrollY;
-          document.documentElement.classList.add('moved');
-          cur = next;
-          views.forEach(function (v) { v.classList.toggle('is-on', v.id === next); });
-          if (song) pick(id);
-          var bar = song ? head('hymns') + document.querySelector('#hymns .band').offsetHeight : 0;
-          if (how === 'back') go(!id && same ? 0 : saved[next] || head(next));
-          else if (song) { if (!same || scrollY > bar) go(bar); }
-          else if (same) go(head(next), true);
-          else go(Math.max(saved[next] || 0, head(next)));
-          mark();
-          awake(next === 'scripture' || next === 'hymns');
-        }
-
-        // 還在封面時，四個分頁都不亮
-        function mark() {
+        function update() {
           wait = false;
-          var cover = cur === 'order' && scrollY < head('order') - innerHeight * 0.5;
-          on(tabs, function (a) { return !cover && a.hash === '#' + cur; });
+          var past = cover.getBoundingClientRect().bottom < 90;
+          html.classList.toggle('bar-on', past);
+          var line = innerHeight * 0.4, cur = null;
+          chapters.forEach(function (c) { if (c.getBoundingClientRect().top < line) cur = c.id; });
+          links.forEach(function (a) { past && a.getAttribute('data-ch') === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+          var r = cur === 'hymns' || cur === 'scripture';
+          if (r !== reading) { reading = r; awake(r); }
         }
 
-        // 看經文、歌詞時螢幕不自動變暗，最多 8 分鐘；手機不支援就照原本設定
+        // 大字：放大後讓畫面停在原本在看的那一行
+        size.setAttribute('aria-pressed', html.classList.contains('lg'));
+        size.addEventListener('click', function () {
+          var el = d.elementFromPoint(innerWidth / 2, innerHeight * 0.45), top = el && el.getBoundingClientRect().top;
+          var on = !html.classList.contains('lg');
+          html.classList.toggle('lg', on);
+          size.setAttribute('aria-pressed', on);
+          try { localStorage.setItem('program-size', on ? 'lg' : ''); } catch (e) {}
+          if (el) { html.style.scrollBehavior = 'auto'; scrollBy(0, el.getBoundingClientRect().top - top); html.style.scrollBehavior = ''; }
+        });
+
+        // 螢幕不自動變暗：最多 8 分鐘，期間有捲動就重新計時；手機不支援就照原本設定
         function awake(yes) {
           clearTimeout(timer);
-          if (lock) { lock.release().catch(function () {}); lock = null; }
-          if (!yes || !navigator.wakeLock) return;
-          navigator.wakeLock.request('screen').then(function (l) {
-            if (lock) lock.release().catch(function () {});
-            lock = l;
-            timer = setTimeout(function () { awake(false); }, 480000);
-          }).catch(function () {});
+          if (!yes) { if (lock) { lock.release().catch(function () {}); lock = null; } return; }
+          timer = setTimeout(function () { awake(false); reading = false; }, 480000);
+          if (lock || !navigator.wakeLock) return;
+          navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener && l.addEventListener('release', function () { lock = null; }); }).catch(function () {});
         }
 
-        document.addEventListener('click', function (e) {
-          var a = e.target.closest('a[href^="#"]');
-          if (!a) return;
-          e.preventDefault();
-          var how = a.parentNode === seg ? 'seg' : 'tap';
-          // 有些內建瀏覽器不准改網址：換頁照常，只是上一頁不會回到前一個分頁
-          try { if (a.hash !== location.hash) history[how === 'seg' ? 'replaceState' : 'pushState'](null, '', a.hash); } catch (err) {}
-          open(a.hash, how);
-        });
-        addEventListener('popstate', function () { open(location.hash, 'back'); });
-        addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) awake(cur === 'scripture' || cur === 'hymns'); });
-
-        pick('song-1');
-        if (location.hash.length > 1) open(location.hash, 'tap'); else mark();
+        addEventListener('scroll', function () {
+          if (reading) { clearTimeout(timer); timer = setTimeout(function () { awake(false); reading = false; }, 480000); }
+          if (!wait) { wait = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        addEventListener('resize', update);
+        d.addEventListener('visibilitychange', function () { if (!d.hidden && reading) { lock = null; awake(true); } });
+        update();
       })();
     </script>
   </body>
