@@ -332,7 +332,9 @@
       .t-b .sheet::before { inset: 1.05rem; border: 1px solid var(--gold); }
       .t-b #hymns .sheet, .t-b #scripture .sheet { padding: 1.6rem calc(var(--pad) - 0.15rem) 3.25rem; }
       .t-b #hymns .sheet::before, .t-b #scripture .sheet::before { inset: 0.45rem; }
-      .t-b #order .sh { margin-bottom: 1rem; }
+      /* Haley 12/11 晚：程序卡標題離金框跟詩歌一樣（框到標題 1.15rem）；標題到主婚人＝主婚人到證婚那組的距離（2.2rem） */
+      .t-b #order .sheet { padding-top: 2.2rem; }
+      .t-b #order .sh { margin-bottom: 2.33rem; } /* 量字面：與主婚人→證婚相同 */
       .t-b #order .sh__end .ic, .t-b #hymns .sh__end .ic { fill: rgba(138, 42, 50, 0.45); }
       .t-b .step__what .ic-note { fill: var(--wine); }
 
