@@ -21,6 +21,7 @@
     <!-- 版面照紙本定稿（Figma 2029:2）；字型都放在 fonts/、只收這頁用到的字，
          改文字要重跑 agent repo 100_Todo/drafts/design/2026-12-11_程序單網頁v3/build.mjs -->
     <style>
+      @font-face { font-family: 'TC'; src: url('fonts/tc-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
       @font-face { font-family: 'TC'; src: url('fonts/tc-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
       @font-face { font-family: 'TC'; src: url('fonts/tc-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
       @font-face { font-family: 'TC'; src: url('fonts/tc-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
@@ -122,12 +123,19 @@
       .bar-on .bar { transform: none; }
       .bar a, .bar button { -webkit-tap-highlight-color: transparent; }
       .bar__home { display: grid; place-items: center; width: 40px; height: 100%; }
-      .bar__home .ic { width: 10px; height: 15px; fill: var(--orn); }
+      .bar__home .ic { width: 24px; height: 24px; fill: var(--orn); }
       .bar a[data-ch] { position: relative; display: grid; place-items: center; height: 100%; padding: 0 clamp(6px, 2.4vw, 13px); font: 700 15px/1 var(--tc); letter-spacing: 0.22em; text-indent: 0.22em; color: var(--bar-ink); transition: color 0.2s; }
       .bar a[aria-current] { color: var(--bar-on); }
       .bar a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 9px; width: 22px; height: 2px; margin-left: -11px; background: var(--foil); }
       .bar__size { flex: none; margin-left: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--bar-line); border-radius: 99px; background: none; font: 700 13px/1 var(--tc); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--bar-ink); cursor: pointer; }
       .bar__size[aria-pressed='true'] { background: var(--bar-on); border-color: var(--bar-on); color: var(--bg); }
+
+      /* ── 右下「回到最上面」：跟章節列一起，捲過封面才出現 ── */
+      .totop { position: fixed; z-index: 29; right: max(14px, calc(env(safe-area-inset-right, 0px) + 8px)); bottom: calc(16px + var(--safe-b)); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 48px; height: 48px; padding-bottom: 3px; border: 1px solid var(--bar-line); border-radius: 50%; background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); color: var(--bar-on); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; -webkit-tap-highlight-color: transparent; }
+      .bar-on .totop { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.3s; }
+      html:not(.js) .totop { display: none; }
+      .totop .ic { width: 20px; height: 20px; margin-bottom: -3px; }
+      .totop span { font: 700 8px/1 var(--pf); letter-spacing: 0.18em; text-indent: 0.18em; }
 
       /* ── 章節 ── */
       .ch { position: relative; scroll-margin-top: calc(var(--bar) - 1px); }
@@ -140,7 +148,7 @@
       .sh__en { font: italic 500 1.3rem/1.2 var(--cg); color: var(--title); }
       .sh__end { flex: 1 1 3.5rem; display: flex; align-items: center; gap: 0.3rem; padding-bottom: 0.55rem; }
       .sh__end i { flex: 1; height: 1px; background: var(--rule-2); }
-      .sh__end .ic { flex: none; width: 1.7rem; height: 0.63rem; fill: var(--orn); }
+      .sh__end .ic { flex: none; width: 1.7rem; height: 0.63rem; fill: var(--orn); transform: scaleX(-1); } /* 原向量梗在右；翻過來讓梗接著細線、葉尖朝外（Haley 12/11） */
 
       /* 主婚人與同工 */
       .hosts { margin-bottom: 2.25rem; }
@@ -189,11 +197,12 @@
       .song__head h3 i { display: inline-block; margin-left: 0.15rem; font: italic 500 1.15rem/1.2 var(--cg); letter-spacing: 0; }
       .song__meta { margin-top: 0.1rem; font: 500 0.875rem/1.6 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
       .song__meta i { margin: 0 0.3em; opacity: 0.6; }
-      .lyrics { grid-column: 2; margin-top: 1.15rem; font: 500 1.25rem/1.9 var(--tc); letter-spacing: 0.07em; color: var(--ink); }
+      /* 歌詞與經文內文：Haley 12/11 縮兩級（每級 2px）：歌詞 20→16、英文副歌 21.3→17.3、經文 19→15、節數 15.2→12 */
+      .lyrics { grid-column: 2; margin-top: 1.15rem; font: 500 1rem/1.9 var(--tc); letter-spacing: 0.07em; color: var(--ink); }
       .lyrics p + p { margin-top: 0.6rem; }
       .lyrics p.gap { margin-top: 1.5rem; }
       .lyrics p > span, .lyrics p > b { display: block; }
-      .lyrics b { font: 700 1.33rem/1.7 var(--cg); letter-spacing: 0.1em; color: var(--title); }
+      .lyrics b { font: 700 1.08rem/1.7 var(--cg); letter-spacing: 0.1em; color: var(--title); }
       .lyrics span b { font-size: 1.07em; line-height: 1; color: inherit; }
       .song .back { grid-column: 2; }
 
@@ -204,9 +213,9 @@
       .passage + .passage { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
       .passage h3 { margin-bottom: 1rem; font: 700 1.125rem/1.5 var(--tc); letter-spacing: 0.1em; color: var(--title); }
       .passage h3 i { display: inline-block; margin-left: 0.3rem; font: italic 500 1.05rem/1.2 var(--cg); letter-spacing: 0; color: var(--ink-2); }
-      .verse { position: relative; padding-left: 1.6rem; font: 500 1.1875rem/1.9 var(--tc); letter-spacing: 0.06em; color: var(--ink); }
+      .verse { position: relative; padding-left: 1.6rem; font: 500 0.9375rem/1.9 var(--tc); letter-spacing: 0.06em; color: var(--ink); }
       .verse + .verse { margin-top: 0.75rem; }
-      .verse sup { position: absolute; left: 0; top: 0.62em; font: italic 700 0.95rem/1 var(--cg); color: var(--ink-3); }
+      .verse sup { position: absolute; left: 0; top: 0.62em; font: italic 700 0.75rem/1 var(--cg); color: var(--ink-3); }
       .verse > span { display: block; }
 
       /* 回程序表 */
@@ -214,14 +223,15 @@
       .back .ic { width: 1rem; height: 1rem; }
 
       /* 謝詞 */
-      .thanks__title { font: italic 700 2.6rem/1.02 var(--cg); color: var(--title); }
-      .thanks__text { margin-top: 1.6rem; font: 500 1.0625rem/2.05 var(--tc); letter-spacing: 0.1em; color: var(--ink); }
+      /* Haley 12/11：標題、中文、英文都縮兩級（41.6→37.6、17→13、20→16），中文 Medium→Regular、字距拉鬆；名字不動 */
+      .thanks__title { font: italic 700 2.35rem/1.02 var(--cg); letter-spacing: 0.03em; color: var(--title); }
+      .thanks__text { margin-top: 1.6rem; font: 400 0.8125rem/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
       .thanks__text > span { display: block; }
-      .thanks__en { margin-top: 1.3rem; font: italic 500 1.25rem/1.45 var(--cg); color: var(--ink-2); text-wrap: balance; }
+      .thanks__en { margin-top: 1.3rem; font: italic 500 1rem/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
       .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 1.25rem/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
       .thanks__sign .ic { width: 0.62rem; height: 0.9rem; fill: var(--orn); }
       .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
-      .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); }
+      .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); transform: scaleX(-1); } /* Haley 12/11：水平翻轉 */
       .ch--end .sheet { padding-bottom: 3.5rem; }
 
       @media (prefers-reduced-motion: reduce) {
@@ -253,13 +263,18 @@
          照 Haley 12/11 在 Figma 2208:2 改的版本：章節列與謝詞改 C 款墨綠、油畫不壓暗、
          封面卡換角花＋結婚感恩禮拜、程序與詩歌紙卡滿版、框線改實色金 */
       .t-b {
+        /* 金色一律用 Figma 變數 Wedding › color/gold（Haley 12/11：所有金色都用這個，不用燙金漸層） */
+        --gold: #b8975b;
+        --orn: var(--gold);
         --bg: #1d1210;
         --bar-bg: rgba(12, 29, 20, 0.96);
-        --bar-line: rgba(206, 173, 110, 0.26);
+        --bar-line: rgba(184, 151, 91, 0.32);
         --bar-ink: rgba(239, 230, 214, 0.6);
-        --bar-on: #e3c98f;
+        --bar-on: var(--gold);
       }
       .t-b .bar__size[aria-pressed='true'] { color: #0f2318; }
+      .t-b .bar a[aria-current]::after { background: var(--gold); }
+      .t-b :focus-visible { outline-color: var(--gold); }
       .t-b .backdrop { background: url('paint-bg.webp') center / cover, var(--lqip) center / cover, #1d1210; }
 
       /* 封面：卡片在畫面中間略偏下（Figma 844 高時卡片頂 162） */
@@ -270,8 +285,8 @@
       .card { position: relative; background: url('grain-light.webp') 0 0 / 200px, var(--paper); background-blend-mode: multiply; box-shadow: 0 1.25rem 3rem rgba(10, 4, 2, 0.55), 0 0.2rem 0.6rem rgba(10, 4, 2, 0.3); }
       .card::before, .card::after, .t-b .sheet::before { content: ''; position: absolute; pointer-events: none; }
       .card--cover { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2.25rem; width: min(88vw, 23.5rem); padding: 21px 20px 21.5px; overflow: hidden; }
-      .card--cover::before { inset: 0.5rem; border: 2px solid #b8975b; }
-      .card--cover::after { inset: 0.8rem; border: 1px solid #ccab6d; }
+      .card--cover::before { inset: 0.5rem; border: 2px solid var(--gold); }
+      .card--cover::after { inset: 0.8rem; border: 1px solid var(--gold); }
       .card--cover > * { position: relative; z-index: 1; }
       .card__row { align-self: stretch; display: flex; align-items: center; justify-content: space-between; height: 12px; color: var(--wine); }
       .card__row--end { height: 10.5px; }
@@ -284,35 +299,36 @@
       .t-b .lockup { display: grid; width: min(13.25rem, 100%); }
       .t-b .names { gap: 1.2em; font: 700 min(1.125rem, 6.4vw)/1.75rem var(--tc); letter-spacing: 0.389em; }
       .t-b .names span { margin-right: -0.389em; }
-      .t-b .names .ic-cross { fill: #b8975b; }
+      .t-b .names .ic-cross { fill: var(--gold); }
       .t-b .married { margin-top: 0.75rem; padding: calc(5.5px + 0.25rem) 0; font: 900 0.75rem/1.5rem var(--tc); letter-spacing: 0.4167em; text-indent: 0.4167em; }
       .t-b .married::before { border-width: 2px 0 1px; }
       .t-b .married::after { border-width: 1px 0 2px; }
       .t-b .date { margin-top: 0.75rem; font: 500 0.625rem/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
       .service { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 0.45rem; color: #1f3329; white-space: nowrap; }
       .service__t { flex: none; margin-right: -0.5em; font: 600 0.875rem/1.75rem var(--tc); letter-spacing: 0.5em; }
-      .service__end { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; color: #b8975b; }
+      .service__end { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; color: var(--gold, #b8975b); }
       .service__end i { flex: 0 1 auto; width: 1.25rem; min-width: 4px; height: 0.5px; background: currentColor; }
       .ic-leaf2 { flex: none; width: 23.69px; height: 12px; }
       .service .fx { transform: scaleX(-1); }
 
-      /* 程序、詩歌：紙卡滿版；讀經：左右留一點油畫 */
+      /* 程序：紙卡滿版；詩歌、讀經：左右留一點油畫，看得出紙卡浮在油畫上（詩歌 Haley 12/11 改成跟讀經一樣） */
       .t-b .ch { padding: 0; }
-      .t-b #scripture { padding: 0 0.6rem; }
+      .t-b #hymns, .t-b #scripture { padding: 0 0.6rem; }
       .t-b .ch + .ch { margin-top: 2.5rem; }
       .t-b .sheet { background: url('grain-light.webp') 0 0 / 200px, var(--paper); background-blend-mode: multiply; box-shadow: 0 1rem 2.6rem rgba(10, 4, 2, 0.5), 0 0.15rem 0.5rem rgba(10, 4, 2, 0.25); padding: 3.4rem calc(var(--pad) + 0.45rem) 3.25rem; }
-      .t-b .sheet::before { inset: 1.05rem; border: 1px solid #b8975b; }
-      .t-b #scripture .sheet { padding: 1.6rem calc(var(--pad) - 0.15rem) 3.25rem; }
-      .t-b #scripture .sheet::before { inset: 0.45rem; }
+      .t-b .sheet::before { inset: 1.05rem; border: 1px solid var(--gold); }
+      .t-b #hymns .sheet, .t-b #scripture .sheet { padding: 1.6rem calc(var(--pad) - 0.15rem) 3.25rem; }
+      .t-b #hymns .sheet::before, .t-b #scripture .sheet::before { inset: 0.45rem; }
       .t-b #order .sh { margin-bottom: 1rem; }
       .t-b #order .sh__end .ic, .t-b #hymns .sh__end .ic { fill: rgba(138, 42, 50, 0.45); }
       .t-b .step__what .ic-note { fill: var(--wine); }
 
-      /* 謝詞：C 款墨綠結尾（實色金、奶油字、油畫從下緣淡入、在文字後面） */
-      .t-b .ch.ch--end { margin-top: 4.05rem; padding: 0; background: #0f2318; --title: #b8975b; --ink: #efe6d6; --ink-2: rgba(239, 230, 214, 0.72); }
+      /* 謝詞：C 款墨綠結尾（實色金、米白字、油畫從下緣淡入、在文字後面）
+         字色 Haley 12/11 嫌太白 → 改 Figma 變數 Wedding › color/linen #e6dccb */
+      .t-b .ch.ch--end { margin-top: 4.05rem; padding: 0; background: #0f2318; --title: var(--gold); --ink: #e6dccb; --ink-2: rgba(230, 220, 203, 0.78); }
       .t-b .ch--end .sheet { z-index: 1; background: none; box-shadow: none; padding: 4rem 2.25rem 3.5rem; }
       .t-b .ch--end .sheet::before { content: none; }
-      .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: #b8975b; }
+      .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: var(--gold); }
       .t-b .thanks__leaf { right: 2.25rem; }
       .t-b .coda { position: relative; height: 185.5px; margin-top: -30px; }
       .t-b .coda__paint { position: absolute; inset: auto 0 0; height: 400px; background: url('paint-bottom.webp') 100% 100% / max(100%, 546px) auto no-repeat; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); }
@@ -374,7 +390,8 @@
         .t-b .names span { margin-right: -0.28em; }
       }
     </style>
-    <script>try { if (localStorage.getItem('program-size') === 'lg') document.documentElement.classList.add('lg'); } catch (e) {}</script>
+    <!-- 每次打開都是小字；「大字」只在同一個分頁內記住（重新整理不會跳回小字）。舊版記在 localStorage 的一併清掉 -->
+    <script>try { localStorage.removeItem('program-size'); if (sessionStorage.getItem('program-size') === 'lg') document.documentElement.classList.add('lg'); } catch (e) {}</script>
   </head>
   <body style="--lqip:url('data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwCdMoADTrjxk35heV6YgVAA/uv1bRDFqFsYmjmb4a5AiwGPzU4xW+omIOkvyiVpmptLM31wAA==')">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -389,6 +406,8 @@
       <symbol id="i-orn2" viewBox="0 0 31.5 10.5"><path d="M26.3349 6.13318C26.45 6.48112 26.5979 6.8173 26.7767 7.1372C27.0332 7.51998 27.1502 7.97934 27.1082 8.43819C27.0661 8.89704 26.8676 9.32747 26.5458 9.65727C26.2389 10.0359 25.8129 10.2996 25.3371 10.4053C24.8613 10.511 24.3637 10.4526 23.9253 10.2396C23.5105 10.035 23.1791 9.69344 22.987 9.2727C22.7949 8.85196 22.754 8.37781 22.8711 7.93037C22.9918 7.54002 23.1786 7.17326 23.4233 6.84603C23.6643 6.50467 23.9354 6.25366 24.4273 6.49463C24.6931 6.58312 24.9753 6.61101 25.2533 6.57627C25.5312 6.54152 25.7979 6.44502 26.0337 6.29382L26.3349 6.13318Z"/><path d="M23.83 5.2311C23.6074 5.05179 23.4243 4.82839 23.2922 4.57492C23.1601 4.32146 23.0819 4.04341 23.0624 3.75826C23.043 3.47311 23.0827 3.18702 23.1791 2.91795C23.2755 2.64889 23.4266 2.40268 23.6227 2.19479C23.9751 1.75383 24.4871 1.46955 25.0478 1.40359C25.6084 1.33764 26.1724 1.49532 26.6175 1.84246C27.052 2.21559 27.321 2.74562 27.3657 3.31659C27.4103 3.88755 27.2271 4.45296 26.8559 4.88913C26.682 5.11353 26.465 5.30082 26.2175 5.43991C25.97 5.57901 25.6972 5.6671 25.4151 5.69898C25.133 5.73086 24.8474 5.70588 24.5752 5.62552C24.3029 5.54516 24.0495 5.41104 23.83 5.2311Z"/><path d="M29.9704 7.0586C29.7333 7.3443 29.4154 7.55163 29.0584 7.65338C28.7014 7.75513 28.322 7.74653 27.9699 7.62872L27.8483 7.56693C27.5478 7.29148 27.3582 6.98628 27.2877 6.58476C27.2171 6.18323 27.2812 5.76965 27.4698 5.40826C27.6499 5.1282 27.7999 4.76813 28.06 4.6181C28.2093 4.50411 28.3798 4.42089 28.5615 4.37324C28.7432 4.32559 28.9326 4.31447 29.1186 4.34051C29.3047 4.36656 29.4837 4.42926 29.6454 4.52498C29.807 4.6207 29.9481 4.74754 30.0604 4.89816C30.2965 5.21354 30.4165 5.60077 30.4001 5.99441C30.3837 6.38805 30.2319 6.76395 29.9704 7.0586Z"/><path d="M28.1647 3.6175C28.0071 3.09205 27.8495 2.56659 27.7339 2.1147C27.6838 1.93242 27.6838 1.74001 27.7339 1.55772C27.8972 1.20224 28.1618 0.90289 28.4946 0.697236C28.8274 0.491583 29.2135 0.388781 29.6045 0.401728C29.9629 0.410341 30.3091 0.533271 30.5927 0.752576C30.8763 0.971881 31.0824 1.27608 31.1808 1.62078C31.2874 2.00232 31.2763 2.40718 31.1487 2.78226C31.0212 3.15733 30.7833 3.4851 30.4662 3.72259C30.4199 3.75648 30.3667 3.77971 30.3104 3.79061C30.2541 3.80152 30.196 3.79982 30.1404 3.78564C29.8543 3.58798 29.5215 3.46849 29.1749 3.439C28.8284 3.40951 28.4802 3.47104 28.1647 3.6175Z"/><path d="M30.9227 5.23406C30.7856 4.98192 30.6616 4.72288 30.5511 4.45797C30.5413 4.40537 30.5442 4.3512 30.5594 4.2999C30.5746 4.24861 30.6017 4.20164 30.6385 4.16284C30.8572 3.9005 31.1086 3.66003 31.3381 3.41955C31.4726 3.72656 31.5048 4.06866 31.43 4.39537C31.3552 4.72209 31.1774 5.01611 30.9227 5.23406Z"/><path d="M21.3461 5.09195C21.0624 6.04105 20.4602 6.86332 19.6409 7.4202C18.8227 7.99083 17.8838 8.3649 16.8973 8.51328C15.8602 8.68836 14.7943 8.51135 13.8695 8.01046C13.3621 7.73401 12.9592 7.29904 12.7223 6.77202C12.4855 6.245 12.4277 5.65491 12.5578 5.09195C12.6536 4.80999 12.8099 4.55238 13.0157 4.33713C13.2215 4.12189 13.4719 3.95422 13.7492 3.84584C14.0286 3.72659 14.3361 3.68897 14.6359 3.73734C14.9358 3.78571 15.2158 3.91808 15.4435 4.11911C15.8324 4.48858 16.0766 4.98473 16.1322 5.51825C16.2069 6.01795 16.1581 6.52835 15.9901 7.00483C15.83 7.47942 15.5679 7.91321 15.2224 8.27577C14.8768 8.63833 14.4561 8.92086 13.9897 9.10354C13.0555 9.46807 12.0233 9.49513 11.0712 9.18006C10.1082 8.8368 9.27043 8.21229 8.66644 7.38741C8.36934 6.97809 8.11652 6.5384 7.91222 6.07572C7.7264 5.66035 7.54057 5.24498 7.32196 4.85147C6.95977 4.1076 6.35428 3.50982 5.60583 3.1572C4.84986 2.83786 4.0133 2.76146 3.21199 2.93859C2.837 2.98079 2.47468 3.09959 2.14751 3.28762C1.82033 3.47566 1.53528 3.7289 1.31004 4.03166C1.17737 4.38071 1.11066 4.75135 1.11328 5.12474C1.1271 5.33307 1.16751 5.53878 1.23352 5.73686L1.37562 6.01013L1.49586 6.19596C1.73959 6.47044 2.08075 6.63906 2.44684 6.66598C2.63442 6.66896 2.8201 6.62801 2.98902 6.54639C3.15795 6.46478 3.30543 6.34477 3.41968 6.19596C3.52699 6.04318 3.58637 5.86191 3.59027 5.67526C3.59417 5.4886 3.5424 5.30501 3.44156 5.14789C3.34072 4.99077 3.19538 4.86723 3.02407 4.79303C2.85275 4.71882 2.66322 4.69731 2.47963 4.73123L2.42498 4.63286C2.66081 4.50723 2.93449 4.47234 3.1943 4.53477C3.45411 4.5972 3.68205 4.75264 3.83504 4.97171C4.01337 5.19191 4.11692 5.46319 4.13068 5.74621C4.14443 6.02923 4.06769 6.30928 3.91156 6.54574C3.76423 6.78816 3.56365 6.99386 3.32503 7.14726C3.0864 7.30067 2.81599 7.39774 2.53428 7.43113C2.24384 7.45588 1.9515 7.41686 1.67772 7.31679C1.40394 7.21672 1.15534 7.05802 0.949323 6.8518C0.82418 6.74463 0.720348 6.61484 0.643261 6.46923C0.567253 6.36266 0.501381 6.24921 0.446507 6.13037C0.305151 5.8812 0.201982 5.61222 0.140446 5.33243C0.107482 5.06015 0.107482 4.78489 0.140446 4.51262C0.163495 4.2142 0.22598 3.92016 0.326269 3.63816C0.560509 3.10729 0.964141 2.66906 1.474 2.39205C1.93055 2.11643 2.42897 1.91706 2.94965 1.80179C3.99349 1.55859 5.08837 1.66616 6.06492 2.10785C7.02981 2.59143 7.80096 3.38957 8.25107 4.37052C8.46969 4.81868 8.65551 5.26684 8.8304 5.70407C8.96503 6.1265 9.14459 6.53327 9.36601 6.91739C9.83094 7.65678 10.4936 8.25125 11.2789 8.63352C12.0894 9.00726 13.0119 9.05807 13.8586 8.77562C14.2797 8.62806 14.6598 8.38268 14.9676 8.05965C15.2755 7.73661 15.5022 7.34513 15.6293 6.91739C15.7744 6.51908 15.7967 6.08645 15.6934 5.67534C15.5901 5.26423 15.366 4.8935 15.05 4.611C14.4598 4.17376 13.5416 4.76403 13.4323 5.39801C13.393 5.75842 13.4588 6.12248 13.6217 6.44636C13.7846 6.77023 14.0377 7.0401 14.3504 7.22345C15.0984 7.61702 15.9498 7.76974 16.788 7.66068C17.6889 7.63201 18.5681 7.37784 19.3454 6.92144C20.1226 6.46504 20.7729 5.82098 21.2368 5.04823L21.3461 5.09195Z"/></symbol>
       <symbol id="i-xthin" viewBox="0 0 8.47 12"><path d="M4.23506 1.10294V11.0294M1.05859 4.08088H7.41154" fill="none" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round"/></symbol>
       <symbol id="i-leaf2" viewBox="0 0 23.69 12"><path d="M10.7732 4.99173C11.4721 4.90482 12.1752 4.8556 12.8794 4.8443L12.8794 4.73899C12.058 4.60209 11.2471 4.44412 10.4257 4.32828C9.00213 4.20159 7.68387 3.52546 6.75038 2.44323C6.3217 1.97235 6.02078 1.39951 5.87631 0.779326C7.68764 1.73765 9.49898 1.83243 11.2155 3.7596C11.6874 4.13271 12.2448 4.38244 12.8373 4.48625C13.3271 4.62362 13.8347 4.6875 14.3432 4.6758L17.6605 4.61262C17.0177 4.31125 16.3564 4.05096 15.6807 3.83332C14.9646 3.61217 14.2063 3.47527 13.5113 3.20146L13.2901 3.15934C12.5535 2.82303 11.8486 2.42124 11.1839 1.9588C10.8221 1.69366 10.4902 1.38999 10.194 1.05313C10.0465 0.900939 9.90933 0.739106 9.78332 0.568706C9.7096 0.463396 9.53057 3.13508e-05 9.47792 3.13462e-05C11.0786 0.621361 12.4266 0.979416 13.8904 1.62181C14.5724 1.98418 15.197 2.44553 15.7439 2.99084C16.0831 3.35982 16.4956 3.65394 16.9549 3.85438C17.6775 4.28477 18.4435 4.63776 19.2402 4.90749C19.7562 4.99173 20.2933 5.1497 20.8514 5.29713C20.4091 4.62315 20.0932 3.99129 19.3034 3.73854C18.3864 3.45549 17.4923 3.10345 16.6285 2.68544C15.6029 2.18951 14.7432 1.40665 14.1537 0.431803C14.8909 0.631893 15.5648 0.768796 16.2599 0.979417C17.4843 1.2979 18.5849 1.9766 19.4192 2.92766C20.03 3.69642 20.5565 4.52837 21.1358 5.3182C21.2534 5.47454 21.4 5.60682 21.5675 5.70784C22.1467 6.07643 22.747 6.41342 23.3157 6.76095C23.8843 7.10847 23.7896 7.37174 23.3157 7.69821C22.7154 7.26643 22.1257 6.83466 21.5254 6.43448C21.3564 6.3375 21.1609 6.29692 20.9673 6.31864L20.6829 6.31864C20.2748 6.40877 19.906 6.62637 19.6298 6.93997C19.0706 7.52648 18.3868 7.97993 17.6289 8.26688C17.0722 8.45244 16.4887 8.54495 15.9018 8.54069C15.3038 8.57634 14.7036 8.5481 14.1116 8.45644C14.6836 8.43629 15.2324 8.22494 15.6702 7.85617C15.9229 7.63502 16.1335 7.36121 16.3863 7.12953C17.0087 6.5738 17.7626 6.18598 18.5767 6.00271C19.2488 5.81857 19.9581 5.81857 20.6303 6.00271C19.8444 5.62158 19.0012 5.37252 18.1344 5.26554C17.6218 5.13552 17.0794 5.19537 16.6074 5.43404C16.5442 5.592 16.4916 5.74997 16.4179 5.90793C16.2925 6.20698 16.1259 6.48702 15.9229 6.73988C15.4452 7.37277 14.7872 7.84629 14.0353 8.09816C13.2835 8.35003 12.473 8.36846 11.7105 8.15104C12.4601 7.40111 13.3024 6.74994 14.2169 6.21333C14.9871 5.92037 15.7335 5.56828 16.4494 5.16023C15.7636 5.05426 15.0626 5.10844 14.4013 5.31855C13.7399 5.52865 13.1361 5.88897 12.6372 6.3713C12.239 6.80495 11.8171 7.21628 11.3735 7.60343C10.5341 8.28689 9.50449 8.69507 8.42481 8.77237C8.75128 8.37219 9.00402 8.0352 9.28836 7.71927C10.1734 6.65087 11.4084 5.93074 12.7741 5.68678C13.1677 5.58916 13.5492 5.44787 13.9115 5.26554C13.488 5.21943 13.0607 5.21943 12.6372 5.26554C11.8567 5.24713 11.0793 5.36839 10.3415 5.62359L8.86712 6.40289C8.75837 6.44859 8.66811 6.52949 8.61083 6.6326C8.55354 6.73572 8.53254 6.85509 8.55119 6.97156C8.56729 7.30604 8.4864 7.63804 8.31825 7.92763C8.1501 8.21722 7.90186 8.45205 7.60339 8.60387C7.51808 8.67246 7.41449 8.71444 7.30551 8.72461C7.19652 8.73477 7.08695 8.71266 6.99043 8.66104C6.89391 8.60941 6.8147 8.53054 6.76266 8.43424C6.71061 8.33795 6.68803 8.22848 6.69773 8.11945C6.68318 7.86694 6.72261 7.61423 6.81341 7.37816C6.9042 7.14209 7.04427 6.92809 7.22428 6.75041C7.50862 6.44501 7.83508 6.17121 8.27738 6.35023C8.3195 6.31864 8.42481 6.31864 8.42481 6.31864L9.94128 5.42351C9.70049 5.36954 9.45125 5.36504 9.20868 5.4103C8.96611 5.45556 8.73525 5.54962 8.53012 5.68678C7.7403 6.0659 6.961 6.45554 6.15011 6.73988C5.06641 7.19356 3.88128 7.34988 2.717 7.19272C1.69354 7.07145 0.738595 6.61619 5.33509e-07 5.8974L0.631862 5.8974C1.39009 5.8974 2.14833 5.8974 2.90656 5.8974C4.03338 5.8974 5.17073 5.8974 6.28702 6.08696C7.00287 6.09559 7.7044 5.88623 8.29844 5.48669C8.14434 5.4417 7.98504 5.41692 7.82455 5.41297C6.93994 5.26554 6.05533 5.26554 5.17073 5.13917C4.01304 5.00566 2.91725 4.54543 2.01142 3.81226C1.18009 3.11727 0.550846 2.2116 0.189559 1.19004L0.547614 1.33747C2.29576 2.39057 4.05444 2.39057 5.81312 4.41253C6.50817 5.21288 7.68764 5.11811 8.71968 5.05492"/></symbol>
+      <!-- 章節列左邊的橄欖葉：跟網站 favicon 同一片、同角度（梗在左下、葉尖朝右上，主軸 45 度） -->
+      <symbol id="i-leaf45" viewBox="2.74 5.24 53.52 53.52"><path transform="translate(29.5 32) rotate(-35) scale(-1.2 1.2) translate(-21.6202 -8)" d="M19.6495 9.10444C20.9242 8.94592 22.2066 8.85615 23.491 8.83553V8.64346C21.9928 8.39376 20.5138 8.10564 19.0156 7.89436C16.4191 7.66328 14.0147 6.43008 12.3121 4.45618C11.5302 3.59734 10.9814 2.55253 10.7179 1.42137C14.0216 3.16927 17.3253 3.34214 20.4562 6.85714C21.3168 7.53766 22.3334 7.99314 23.4142 8.18247C24.3076 8.43303 25.2332 8.54955 26.1609 8.52821L32.2113 8.41297C31.0389 7.86329 29.8328 7.38855 28.6002 6.9916C27.2941 6.58824 25.9112 6.33854 24.6435 5.83914L24.2401 5.76231C22.8966 5.14891 21.6109 4.41607 20.3986 3.57263C19.7387 3.08903 19.1333 2.53516 18.593 1.92077C18.324 1.64318 18.0738 1.34801 17.8439 1.03721C17.7095 0.845138 17.383 0 17.2869 0C20.2065 1.13325 22.6651 1.78631 25.3349 2.95798C26.5788 3.61892 27.718 4.46038 28.7155 5.45498C29.3342 6.12797 30.0865 6.66442 30.9244 7.03001C32.2423 7.81501 33.6394 8.45882 35.0924 8.95078C36.0336 9.10444 37.0132 9.39256 38.0312 9.66147C37.2245 8.43217 36.6483 7.27971 35.2077 6.81873C33.5353 6.30247 31.9044 5.66038 30.3289 4.89796C28.4583 3.99343 26.8903 2.56556 25.8151 0.787515C27.1597 1.15246 28.389 1.40216 29.6567 1.78631C31.8899 2.3672 33.8973 3.6051 35.419 5.33974C36.533 6.7419 37.4934 8.2593 38.5498 9.69988C38.7644 9.98504 39.0317 10.2263 39.3373 10.4106C40.3938 11.0828 41.4886 11.6975 42.5258 12.3313C43.563 12.9652 43.3902 13.4454 42.5258 14.0408C41.431 13.2533 40.3553 12.4658 39.2605 11.7359C38.9523 11.559 38.5957 11.485 38.2425 11.5246H37.7239C36.9796 11.689 36.3069 12.0859 35.8031 12.6579C34.7831 13.7276 33.536 14.5547 32.1537 15.078C31.1382 15.4165 30.0739 15.5852 29.0036 15.5774C27.9128 15.6425 26.8182 15.5909 25.7383 15.4238C26.7816 15.387 27.7826 15.0015 28.581 14.3289C29.042 13.9256 29.4262 13.4262 29.8872 13.0036C31.0225 11.99 32.3975 11.2826 33.8823 10.9484C35.1083 10.6125 36.4019 10.6125 37.6278 10.9484C36.1946 10.2532 34.6566 9.79896 33.0756 9.60384C32.1406 9.36669 31.1513 9.47585 30.2905 9.91116C30.1753 10.1993 30.0792 10.4874 29.9448 10.7755C29.7161 11.321 29.4123 11.8317 29.042 12.2929C28.1708 13.4473 26.9706 14.3109 25.5993 14.7703C24.228 15.2297 22.7497 15.2633 21.3589 14.8667C22.7261 13.4989 24.2624 12.3113 25.9304 11.3325C27.3352 10.7982 28.6966 10.156 30.0024 9.41177C28.7516 9.21848 27.473 9.31731 26.2667 9.70052C25.0604 10.0837 23.9592 10.7409 23.0492 11.6206C22.3229 12.4116 21.5534 13.1618 20.7443 13.8679C19.2133 15.1145 17.3354 15.859 15.3661 16C15.9616 15.2701 16.4226 14.6555 16.9412 14.0792C18.5554 12.1306 20.808 10.8171 23.2989 10.3721C24.0169 10.1941 24.7126 9.9364 25.3733 9.60384C24.6009 9.51975 23.8216 9.51975 23.0492 9.60384C21.6257 9.57026 20.2076 9.79143 18.8619 10.2569L16.1729 11.6783C15.9745 11.7616 15.8099 11.9092 15.7054 12.0972C15.6009 12.2853 15.5626 12.503 15.5966 12.7155C15.626 13.3255 15.4785 13.9311 15.1718 14.4593C14.8651 14.9875 14.4123 15.4158 13.8679 15.6927C13.7123 15.8178 13.5234 15.8943 13.3246 15.9129C13.1258 15.9314 12.926 15.8911 12.7499 15.7969C12.5739 15.7028 12.4294 15.5589 12.3345 15.3833C12.2396 15.2077 12.1984 15.008 12.2161 14.8091C12.1895 14.3486 12.2615 13.8877 12.4271 13.4571C12.5927 13.0265 12.8482 12.6362 13.1765 12.3121C13.6951 11.7551 14.2905 11.2557 15.0972 11.5822C15.1741 11.5246 15.3661 11.5246 15.3661 11.5246L18.132 9.89196C17.6929 9.79352 17.2383 9.78533 16.7958 9.86787C16.3534 9.95041 15.9324 10.122 15.5582 10.3721C14.1176 11.0636 12.6963 11.7743 11.2173 12.2929C9.2407 13.1204 7.07913 13.4055 4.95558 13.1188C3.08887 12.8977 1.34713 12.0673 0 10.7563H1.15246C2.53541 10.7563 3.91837 10.7563 5.30132 10.7563C7.35654 10.7563 9.43097 10.7563 11.467 11.102C12.7726 11.1178 14.0522 10.7359 15.1357 10.0072C14.8546 9.92514 14.564 9.87994 14.2713 9.87275C12.6579 9.60384 11.0444 9.60384 9.43097 9.37335C7.31944 9.12985 5.32082 8.29043 3.66867 6.95318C2.15238 5.68559 1.00469 4.03372 0.345738 2.17047L0.998799 2.43938C4.18727 4.36014 7.39496 4.36014 10.6026 8.04802C11.8703 9.5078 14.0216 9.33493 15.904 9.21969"/></symbol>
       <symbol id="i-note" viewBox="0 0 24 24"><path d="M8.6 6.3 20.4 3.4v12.2a3.3 2.7 0 1 1-1.9-2.4V7.6l-8 2v8.6a3.3 2.7 0 1 1-1.9-2.4Z"/></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14.5 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -396,7 +415,7 @@
     <div class="backdrop" aria-hidden="true"></div>
 
     <nav class="bar" aria-label="章節">
-      <a class="bar__home" href="#top" aria-label="回到封面"><svg class="ic ic-cross" aria-hidden="true"><use href="#i-cross"/></svg></a>
+      <a class="bar__home" href="#top" aria-label="回到封面"><svg class="ic ic-leaf45" aria-hidden="true"><use href="#i-leaf45"/></svg></a>
       <a href="#order" data-ch="order">程序</a>
       <a href="#hymns" data-ch="hymns">詩歌</a>
       <a href="#scripture" data-ch="scripture">讀經</a>
@@ -566,8 +585,11 @@
       </section>
     </main>
 
+    <a class="totop" href="#top" aria-label="回到最上面"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up"/></svg><span lang="en">TOP</span></a>
+
     <script>
-      // 一頁到底：捲過封面才出現章節列、標出現在在哪一章；「大字」會記住；看詩歌、經文時螢幕不自動變暗
+      // 一頁到底：捲過封面才出現章節列與右下「回到最上面」、標出現在在哪一章；
+      // 「大字」預設關，只在同一分頁內記住；看詩歌、經文時螢幕不自動變暗
       (function () {
         var d = document, html = d.documentElement;
         html.classList.add('js');
@@ -595,7 +617,7 @@
           var on = !html.classList.contains('lg');
           html.classList.toggle('lg', on);
           size.setAttribute('aria-pressed', on);
-          try { localStorage.setItem('program-size', on ? 'lg' : ''); } catch (e) {}
+          try { sessionStorage.setItem('program-size', on ? 'lg' : ''); } catch (e) {}
           if (el) { html.style.scrollBehavior = 'auto'; scrollBy(0, el.getBoundingClientRect().top - top); html.style.scrollBehavior = ''; }
         });
 
