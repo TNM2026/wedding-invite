@@ -39,6 +39,18 @@
         --tc: 'TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
         --cg: 'CG', 'Cormorant Garamond', 'Times New Roman', serif;
         --pf: 'PF', 'Playfair Display', 'Times New Roman', serif;
+        /* 字級只用這 8 級（Haley 12/11 晚：「統一一下，現在看起來很多大小」；用 rem，大字模式一起放大）
+           10 英文小標／TOP／封面日期　12 程序內容、服事者、標籤、稱謂、按鈕、節數
+           14 章節列、歌曲資訊、讀經者、拍照順序、謝詞中文　16 內文（歌詞、經文）、程序名稱與編號、主婚人姓名、標題旁英文
+           18 小節標題（歌名、經文標題、攝影留念）　20 章節英文、目錄編號、謝詞署名　30 章節標題　36 大編號、With love */
+        --fs-10: 0.625rem;
+        --fs-12: 0.75rem;
+        --fs-14: 0.875rem;
+        --fs-16: 1rem;
+        --fs-18: 1.125rem;
+        --fs-20: 1.25rem;
+        --fs-30: 1.875rem;
+        --fs-36: 2.25rem;
         --pad: clamp(20px, 6.4vw, 32px);
         --col: 33.5rem;
         --bar: 52px;
@@ -66,7 +78,7 @@
       *, *::before, *::after { box-sizing: border-box; }
       html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
       html.lg { font-size: 112.5%; }
-      body { --lqip: none; margin: 0; color: var(--ink); font: 500 1.0625rem/1.8 var(--tc); word-break: keep-all; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+      body { --lqip: none; margin: 0; color: var(--ink); font: 500 var(--fs-16)/1.8 var(--tc); word-break: keep-all; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
       h1, h2, h3, p, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
       li { list-style: none; }
       a { color: inherit; text-decoration: none; }
@@ -106,7 +118,7 @@
       .motto__en { margin-top: 0.15rem; font: 500 0.875rem/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); text-wrap: balance; }
       .motto cite { display: block; margin-top: 0.5rem; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.16em; text-indent: 0.16em; }
 
-      .cue { position: absolute; z-index: 2; left: 50%; bottom: calc(0.7rem + var(--safe-b)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.8rem; font: 500 0.75rem/1 var(--tc); letter-spacing: 0.3em; text-indent: 0.3em; color: var(--ink-2); white-space: nowrap; }
+      .cue { position: absolute; z-index: 2; left: 50%; bottom: calc(0.7rem + var(--safe-b)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.8rem; font: 500 var(--fs-12)/1 var(--tc); letter-spacing: 0.3em; text-indent: 0.3em; color: var(--ink-2); white-space: nowrap; }
       .cue .ic { width: 1.3rem; height: 1.3rem; animation: cue 2.2s ease-in-out 1.6s 3; }
       @keyframes cue { 50% { transform: translateY(5px); } }
 
@@ -124,10 +136,10 @@
       .bar a, .bar button { -webkit-tap-highlight-color: transparent; }
       .bar__home { display: grid; place-items: center; width: 40px; height: 100%; }
       .bar__home .ic { width: 24px; height: 24px; fill: var(--orn); }
-      .bar a[data-ch] { position: relative; display: grid; place-items: center; height: 100%; padding: 0 clamp(6px, 2.4vw, 13px); font: 700 15px/1 var(--tc); letter-spacing: 0.22em; text-indent: 0.22em; color: var(--bar-ink); transition: color 0.2s; }
+      .bar a[data-ch] { position: relative; display: grid; place-items: center; height: 100%; padding: 0 clamp(6px, 2.4vw, 13px); font: 700 14px/1 var(--tc); letter-spacing: 0.22em; text-indent: 0.22em; color: var(--bar-ink); transition: color 0.2s; }
       .bar a[aria-current] { color: var(--bar-on); }
       .bar a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 9px; width: 22px; height: 2px; margin-left: -11px; background: var(--foil); }
-      .bar__size { flex: none; margin-left: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--bar-line); border-radius: 99px; background: none; font: 700 13px/1 var(--tc); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--bar-ink); cursor: pointer; }
+      .bar__size { flex: none; margin-left: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--bar-line); border-radius: 99px; background: none; font: 700 12px/1 var(--tc); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--bar-ink); cursor: pointer; }
       .bar__size[aria-pressed='true'] { background: var(--bar-on); border-color: var(--bar-on); color: var(--bg); }
 
       /* ── 右下「回到最上面」：跟章節列一起，捲過封面才出現 ── */
@@ -135,7 +147,7 @@
       .bar-on .totop { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.3s; }
       html:not(.js) .totop { display: none; }
       .totop .ic { width: 20px; height: 20px; margin-bottom: -3px; }
-      .totop span { font: 700 8px/1 var(--pf); letter-spacing: 0.18em; text-indent: 0.18em; }
+      .totop span { font: 700 10px/1 var(--pf); letter-spacing: 0.18em; text-indent: 0.18em; }
 
       /* ── 章節 ── */
       .ch { position: relative; scroll-margin-top: calc(var(--bar) - 1px); }
@@ -144,17 +156,17 @@
       /* 章節標題：中文粗體＋英文斜體＋細線＋葉 */
       .sh { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.35rem 0.7rem; margin-bottom: 2rem; }
       .sh h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
-      .sh__zh { font: 700 1.875rem/1.25 var(--tc); letter-spacing: 0.08em; color: var(--title); }
-      .sh__en { font: italic 500 1.3rem/1.2 var(--cg); color: var(--title); }
+      .sh__zh { font: 700 var(--fs-30)/1.25 var(--tc); letter-spacing: 0.08em; color: var(--title); }
+      .sh__en { font: italic 500 var(--fs-20)/1.2 var(--cg); color: var(--title); }
       .sh__end { flex: 1 1 3.5rem; display: flex; align-items: center; gap: 0.3rem; padding-bottom: 0.55rem; }
       .sh__end i { flex: 1; height: 1px; background: var(--rule-2); }
       .sh__end .ic { flex: none; width: 1.7rem; height: 0.63rem; fill: var(--orn); transform: scaleX(-1); } /* 原向量梗在右；翻過來讓梗接著細線、葉尖朝外（Haley 12/11） */
 
       /* 主婚人與同工 */
       .hosts { margin-bottom: 2.25rem; }
-      .hosts dt { margin-bottom: 0.3rem; font: 700 0.8125rem/1.4 var(--tc); letter-spacing: 0.2em; color: var(--ink-2); }
-      .hosts dd { font: 700 1.1875rem/1.6 var(--tc); letter-spacing: 0.06em; color: var(--ink); white-space: nowrap; }
-      .hosts small { margin-left: 0.4em; font: 500 0.8125rem/1 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
+      .hosts dt { margin-bottom: 0.3rem; font: 700 var(--fs-12)/1.4 var(--tc); letter-spacing: 0.2em; color: var(--ink-2); }
+      .hosts dd { font: 700 var(--fs-16)/1.6 var(--tc); letter-spacing: 0.06em; color: var(--ink); white-space: nowrap; }
+      .hosts small { margin-left: 0.4em; font: 500 var(--fs-12)/1 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
       .hosts__parents { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
       .hosts__staff { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.75rem; padding-top: 1.1rem; }
       .hosts__staff small { display: block; margin: 0.15rem 0 0; }
@@ -168,69 +180,67 @@
       .step__more { grid-area: more; display: flex; align-items: center; gap: 0.6rem; }
       .step__more .step__what { min-width: 0; }
       a.step__in:active { background: var(--press); }
-      /* 清單內文字 Haley 12/11 晚：全部再縮兩級（−4px）：編號 20.8→16.8、名稱 20→16、服事者 15→11、內容 16→12、按鈕 13→9 */
-      .step__no { grid-area: no; font: italic 700 1.05rem/1 var(--cg); color: var(--num); }
-      .step__name { grid-area: name; font: 700 1rem/1.4 var(--tc); letter-spacing: 0.36em; color: var(--ink); white-space: nowrap; }
-      .step__who { grid-area: who; justify-self: end; text-align: right; font: 500 0.6875rem/1.5 var(--tc); letter-spacing: 0.06em; color: var(--ink-2); }
-      .step__what { grid-area: what; margin-top: 0.2rem; font: 500 0.75rem/1.6 var(--tc); letter-spacing: 0.04em; color: var(--ink); }
+      .step__no { grid-area: no; font: italic 700 var(--fs-16)/1 var(--cg); color: var(--num); }
+      .step__name { grid-area: name; font: 700 var(--fs-16)/1.4 var(--tc); letter-spacing: 0.36em; color: var(--ink); white-space: nowrap; }
+      .step__who { grid-area: who; justify-self: end; text-align: right; font: 500 var(--fs-12)/1.5 var(--tc); letter-spacing: 0.06em; color: var(--ink-2); }
+      .step__what { grid-area: what; margin-top: 0.2rem; font: 500 var(--fs-12)/1.6 var(--tc); letter-spacing: 0.04em; color: var(--ink); }
       .step__what .ic-note { display: inline-block; width: 0.95em; height: 0.95em; margin: 0 0.35em 0 -0.05em; vertical-align: -0.12em; fill: var(--orn); }
-      .step__go { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.1rem; height: 1.9rem; margin-top: 0.2rem; padding: 0 0.5rem 0 0.75rem; border: 1px solid var(--rule-2); border-radius: 99px; font: 700 0.5625rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
+      .step__go { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.1rem; height: 1.9rem; margin-top: 0.2rem; padding: 0 0.5rem 0 0.75rem; border: 1px solid var(--rule-2); border-radius: 99px; font: 700 var(--fs-12)/1 var(--tc); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
       .step__go .ic { width: 0.95rem; height: 0.95rem; }
 
       /* 攝影留念 */
       .photo { margin-top: 3rem; }
-      .photo h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.7rem; font: 700 1.1875rem/1.5 var(--tc); letter-spacing: 0.08em; color: var(--title); }
-      .photo h3 .en { font: italic 500 1.1rem/1 var(--cg); letter-spacing: 0; }
+      .photo h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.7rem; font: 700 var(--fs-18)/1.5 var(--tc); letter-spacing: 0.08em; color: var(--title); }
+      .photo h3 .en { font: italic 500 var(--fs-16)/1 var(--cg); letter-spacing: 0; }
       .photo li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.7rem 0 0.72rem; border-top: 1px solid var(--rule); }
-      /* 拍照順序也縮兩級（Haley 12/11 晚）：編號 23.2→19.2、文字 17→13；標題不動 */
-      .photo li b { width: 1rem; font: italic 700 1.2rem/1 var(--cg); color: var(--num); }
-      .photo li span { font: 500 0.8125rem/1.5 var(--tc); letter-spacing: 0.08em; }
+      .photo li b { width: 1rem; font: italic 700 var(--fs-16)/1 var(--cg); color: var(--num); }
+      .photo li span { font: 500 var(--fs-14)/1.5 var(--tc); letter-spacing: 0.08em; }
 
       /* 詩歌 */
       .song-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: -0.5rem 0 2.75rem; }
       .song-index a { display: block; padding-top: 0.55rem; border-top: 1px solid var(--rule-2); }
-      .song-index b { display: block; font: italic 700 1.5rem/1 var(--cg); color: var(--num); }
-      .song-index span { display: block; margin-top: 0.35rem; font: 700 0.875rem/1.4 var(--tc); letter-spacing: 0.16em; color: var(--ink); }
-      .song-index small { display: block; font: 500 0.75rem/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); word-break: normal; }
+      .song-index b { display: block; font: italic 700 var(--fs-20)/1 var(--cg); color: var(--num); }
+      .song-index span { display: block; margin-top: 0.35rem; font: 700 var(--fs-14)/1.4 var(--tc); letter-spacing: 0.16em; color: var(--ink); }
+      .song-index small { display: block; font: 500 var(--fs-12)/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); word-break: normal; }
       .song { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.3rem; scroll-margin-top: calc(var(--bar) + 1.25rem); }
       .song + .song { margin-top: 3.75rem; }
-      .song__no { grid-row: 1 / span 2; padding-top: 0.15rem; font: italic 700 2.7rem/0.9 var(--cg); color: var(--num); }
-      .song__head h3 { font: 700 1.375rem/1.45 var(--tc); letter-spacing: 0.1em; color: var(--title); }
-      .song__head h3 i { display: inline-block; margin-left: 0.15rem; font: italic 500 1.15rem/1.2 var(--cg); letter-spacing: 0; }
-      .song__meta { margin-top: 0.1rem; font: 500 0.875rem/1.6 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
+      .song__no { grid-row: 1 / span 2; padding-top: 0.15rem; font: italic 700 var(--fs-36)/0.9 var(--cg); color: var(--num); }
+      .song__head h3 { font: 700 var(--fs-18)/1.45 var(--tc); letter-spacing: 0.1em; color: var(--title); }
+      .song__head h3 i { display: inline-block; margin-left: 0.15rem; font: italic 500 var(--fs-16)/1.2 var(--cg); letter-spacing: 0; }
+      .song__meta { margin-top: 0.1rem; font: 500 var(--fs-14)/1.6 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
       .song__meta i { margin: 0 0.3em; opacity: 0.6; }
-      /* 歌詞與經文內文：Haley 12/11 縮兩級（每級 2px）：歌詞 20→16、英文副歌 21.3→17.3、經文 19→15、節數 15.2→12 */
-      .lyrics { grid-column: 2; margin-top: 1.15rem; font: 500 1rem/1.9 var(--tc); letter-spacing: 0.07em; color: var(--ink); }
+      /* 歌詞與經文內文都用 16（Haley 12/11 先縮兩級，晚上統一字級時經文 15→16、英文副歌 17.3→16） */
+      .lyrics { grid-column: 2; margin-top: 1.15rem; font: 500 var(--fs-16)/1.9 var(--tc); letter-spacing: 0.07em; color: var(--ink); }
       .lyrics p + p { margin-top: 0.6rem; }
       .lyrics p.gap { margin-top: 1.5rem; }
       .lyrics p > span, .lyrics p > b { display: block; }
-      .lyrics b { font: 700 1.08rem/1.7 var(--cg); letter-spacing: 0.1em; color: var(--title); }
-      .lyrics span b { font-size: 1.07em; line-height: 1; color: inherit; }
+      .lyrics b { font: 700 var(--fs-16)/1.7 var(--cg); letter-spacing: 0.1em; color: var(--title); }
+      .lyrics span b { font-size: 1em; line-height: 1; color: inherit; }
       .song .back { grid-column: 2; }
 
       /* 讀經 */
       .sheet > .run { margin-bottom: 1.6rem; }
-      .readers { margin: -0.9rem 0 2rem; font: 500 0.9375rem/1.6 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
+      .readers { margin: -0.9rem 0 2rem; font: 500 var(--fs-14)/1.6 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
       .readers i { margin: 0 0.25em; opacity: 0.6; }
       .passage + .passage { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
-      .passage h3 { margin-bottom: 1rem; font: 700 1.125rem/1.5 var(--tc); letter-spacing: 0.1em; color: var(--title); }
-      .passage h3 i { display: inline-block; margin-left: 0.3rem; font: italic 500 1.05rem/1.2 var(--cg); letter-spacing: 0; color: var(--ink-2); }
-      .verse { position: relative; padding-left: 1.6rem; font: 500 0.9375rem/1.9 var(--tc); letter-spacing: 0.06em; color: var(--ink); }
+      .passage h3 { margin-bottom: 1rem; font: 700 var(--fs-18)/1.5 var(--tc); letter-spacing: 0.1em; color: var(--title); }
+      .passage h3 i { display: inline-block; margin-left: 0.3rem; font: italic 500 var(--fs-16)/1.2 var(--cg); letter-spacing: 0; color: var(--ink-2); }
+      .verse { position: relative; padding-left: 1.6rem; font: 500 var(--fs-16)/1.9 var(--tc); letter-spacing: 0.06em; color: var(--ink); }
       .verse + .verse { margin-top: 0.75rem; }
-      .verse sup { position: absolute; left: 0; top: 0.62em; font: italic 700 0.75rem/1 var(--cg); color: var(--ink-3); }
+      .verse sup { position: absolute; left: 0; top: 0.62em; font: italic 700 var(--fs-12)/1 var(--cg); color: var(--ink-3); }
       .verse > span { display: block; }
 
       /* 回程序表 */
-      .back { justify-self: start; display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 1.75rem; padding: 0.5rem 0.95rem 0.5rem 0.65rem; border: 1px solid var(--rule); border-radius: 99px; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
+      .back { justify-self: start; display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 1.75rem; padding: 0.5rem 0.95rem 0.5rem 0.65rem; border: 1px solid var(--rule); border-radius: 99px; font: 700 var(--fs-12)/1 var(--tc); letter-spacing: 0.14em; color: var(--ink-2); }
       .back .ic { width: 1rem; height: 1rem; }
 
       /* 謝詞 */
-      /* Haley 12/11：標題、中文、英文都縮兩級（41.6→37.6、17→13、20→16），中文 Medium→Regular、字距拉鬆；名字不動 */
-      .thanks__title { font: italic 700 2.35rem/1.02 var(--cg); letter-spacing: 0.03em; color: var(--title); }
-      .thanks__text { margin-top: 1.6rem; font: 400 0.8125rem/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
+      /* Haley 12/11：中文 Medium→Regular、字距拉鬆；晚上統一字級：標題 37.6→36、中文 13→14 */
+      .thanks__title { font: italic 700 var(--fs-36)/1.02 var(--cg); letter-spacing: 0.03em; color: var(--title); }
+      .thanks__text { margin-top: 1.6rem; font: 400 var(--fs-14)/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
       .thanks__text > span { display: block; }
-      .thanks__en { margin-top: 1.3rem; font: italic 500 1rem/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
-      .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 1.25rem/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
+      .thanks__en { margin-top: 1.3rem; font: italic 500 var(--fs-16)/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
+      .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 var(--fs-20)/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
       .thanks__sign .ic { width: 0.62rem; height: 0.9rem; fill: var(--orn); }
       .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
       .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); transform: scaleX(-1); } /* Haley 12/11：水平翻轉 */
@@ -299,15 +309,15 @@
       .card .fxy { transform: rotate(180deg); }
       .t-b .script { align-self: stretch; width: auto; margin: 0 -2.125rem; }
       .t-b .lockup { display: grid; width: min(13.25rem, 100%); }
-      .t-b .names { gap: 1.2em; font: 700 min(1.125rem, 6.4vw)/1.75rem var(--tc); letter-spacing: 0.389em; }
+      .t-b .names { gap: 1.2em; font: 700 min(var(--fs-18), 6.4vw)/1.75rem var(--tc); letter-spacing: 0.389em; }
       .t-b .names span { margin-right: -0.389em; }
       .t-b .names .ic-cross { fill: var(--gold); }
-      .t-b .married { margin-top: 0.75rem; padding: calc(5.5px + 0.25rem) 0; font: 900 0.75rem/1.5rem var(--tc); letter-spacing: 0.4167em; text-indent: 0.4167em; }
+      .t-b .married { margin-top: 0.75rem; padding: calc(5.5px + 0.25rem) 0; font: 900 var(--fs-12)/1.5rem var(--tc); letter-spacing: 0.4167em; text-indent: 0.4167em; }
       .t-b .married::before { border-width: 2px 0 1px; }
       .t-b .married::after { border-width: 1px 0 2px; }
-      .t-b .date { margin-top: 0.75rem; font: 500 0.625rem/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
+      .t-b .date { margin-top: 0.75rem; font: 500 var(--fs-10)/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
       .service { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 0.45rem; color: #1f3329; white-space: nowrap; }
-      .service__t { flex: none; margin-right: -0.5em; font: 600 0.875rem/1.75rem var(--tc); letter-spacing: 0.5em; }
+      .service__t { flex: none; margin-right: -0.5em; font: 600 var(--fs-14)/1.75rem var(--tc); letter-spacing: 0.5em; }
       .service__end { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; color: var(--gold, #b8975b); }
       .service__end i { flex: 0 1 auto; width: 1.25rem; min-width: 4px; height: 0.5px; background: currentColor; }
       .ic-leaf2 { flex: none; width: 23.69px; height: 12px; }
