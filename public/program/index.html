@@ -203,7 +203,7 @@
       .song-index span { display: block; margin-top: 0.35rem; font: 700 var(--fs-14)/1.4 var(--tc); letter-spacing: 0.16em; color: var(--ink); }
       .song-index small { display: block; font: 500 var(--fs-12)/1.5 var(--tc); letter-spacing: 0.04em; color: var(--ink-2); word-break: normal; }
       .song { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.3rem; scroll-margin-top: calc(var(--bar) + 1.25rem); }
-      .song + .song { margin-top: 3.75rem; }
+      .song + .song { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); } /* Haley 12/11 晚：詩歌之間加分隔線，同讀經 */
       .song__no { grid-row: 1 / span 2; padding-top: 0.15rem; font: italic 700 var(--fs-36)/0.9 var(--cg); color: var(--num); }
       .song__head h3 { font: 700 var(--fs-18)/1.45 var(--tc); letter-spacing: 0.1em; color: var(--title); }
       .song__head h3 i { display: inline-block; margin-left: 0.15rem; font: italic 500 var(--fs-16)/1.2 var(--cg); letter-spacing: 0; }
@@ -237,12 +237,12 @@
       /* 謝詞 */
       /* Haley 12/11：中文 Medium→Regular、字距拉鬆；晚上統一字級：標題 37.6→36、中文 13→14 */
       .thanks__title { font: italic 700 var(--fs-36)/1.02 var(--cg); letter-spacing: 0.03em; color: var(--title); }
-      .thanks__text { margin-top: 2.2rem; font: 400 var(--fs-14)/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
+      .thanks__text { margin-top: 3rem; font: 400 var(--fs-14)/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
       .thanks__text > span { display: block; }
       .thanks__en { margin-top: 1.3rem; font: italic 500 var(--fs-16)/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
       .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 var(--fs-20)/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
       .thanks__sign span:first-child { margin-right: -0.3em; } /* 抵掉字距，十字架左右等距 */
-      .thanks__sign .ic { width: 0.62em; height: 0.9em; fill: var(--orn); }
+      .thanks__sign .ic { width: 0.656em; height: 0.94em; fill: var(--orn); transform: translateY(-0.05em); } /* 量字墨：十字高＝人名字高 18.5px，上下中心對齊（中文字在行框裡偏上約 1px） */
       .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
       .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); transform: scaleX(-1); } /* Haley 12/11：水平翻轉 */
       .ch--end .sheet { padding-bottom: 3.5rem; }
@@ -316,7 +316,7 @@
       .t-b .married { margin-top: 0.75rem; padding: calc(5.5px + 0.25rem) 0; font: 900 var(--fs-12)/1.5rem var(--tc); letter-spacing: 0.4167em; text-indent: 0.4167em; }
       .t-b .married::before { border-width: 2px 0 1px; }
       .t-b .married::after { border-width: 1px 0 2px; }
-      .t-b .date { margin-top: 0.75rem; font: 500 var(--fs-10)/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
+      .t-b .date { margin-top: 0.75rem; font: 700 var(--fs-10)/0.9375rem var(--tc); letter-spacing: 0.54em; text-indent: 0.54em; }
       .service { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 0.45rem; color: #1f3329; white-space: nowrap; }
       .service__t { flex: none; margin-right: -0.5em; font: 600 var(--fs-14)/1.75rem var(--tc); letter-spacing: 0.5em; }
       .service__end { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; color: var(--gold, #b8975b); }
@@ -335,7 +335,7 @@
       /* Haley 12/11 晚：程序卡標題離金框跟詩歌一樣（框到標題 1.15rem）；標題到主婚人＝主婚人到證婚那組的距離（2.2rem） */
       .t-b #order .sheet { padding-top: 2.2rem; }
       .t-b #order .sh { margin-bottom: 2.33rem; } /* 量字面：與主婚人→證婚相同 */
-      .t-b #order .sh__end .ic, .t-b #hymns .sh__end .ic { fill: rgba(138, 42, 50, 0.45); }
+      .t-b .sh__end .ic { fill: rgba(138, 42, 50, 0.45); }
       .t-b .step__what .ic-note { fill: var(--wine); }
 
       /* 謝詞：C 款墨綠結尾（實色金、米白字、油畫從下緣淡入、在文字後面）
@@ -344,7 +344,7 @@
       .t-b .ch--end .sheet { z-index: 1; background: none; box-shadow: none; padding: 4rem 2.25rem 3.5rem; }
       .t-b .ch--end .sheet::before { content: none; }
       .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: var(--gold); }
-      .t-b .thanks__sign { color: var(--gold); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)); } /* Haley 12/11 晚：十字跟人名齊高、底下加陰影 */ /* Haley 12/11 晚：署名改跟標題同一個金色 */
+      .t-b .thanks__sign { color: var(--gold); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.95)); } /* Haley 12/11 晚：陰影原本 0 2px 3px 在深色底上看不出來 → 加一層大範圍暗暈 */ /* Haley 12/11 晚：署名改跟標題同一個金色 */
       .t-b .thanks__leaf { right: 2.25rem; }
       .t-b .coda { position: relative; height: 185.5px; margin-top: -30px; }
       .t-b .coda__paint { position: absolute; inset: auto 0 0; height: 400px; background: url('paint-bottom.webp') 100% 100% / max(100%, 546px) auto no-repeat; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); }
