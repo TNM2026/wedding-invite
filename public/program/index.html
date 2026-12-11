@@ -237,12 +237,12 @@
       /* 謝詞 */
       /* Haley 12/11：中文 Medium→Regular、字距拉鬆；晚上統一字級：標題 37.6→36、中文 13→14 */
       .thanks__title { font: italic 700 var(--fs-36)/1.02 var(--cg); letter-spacing: 0.03em; color: var(--title); }
-      .thanks__text { margin-top: 1.6rem; font: 400 var(--fs-14)/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
+      .thanks__text { margin-top: 2.2rem; font: 400 var(--fs-14)/2.05 var(--tc); letter-spacing: 0.18em; color: var(--ink); }
       .thanks__text > span { display: block; }
       .thanks__en { margin-top: 1.3rem; font: italic 500 var(--fs-16)/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
       .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 var(--fs-20)/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
       .thanks__sign span:first-child { margin-right: -0.3em; } /* 抵掉字距，十字架左右等距 */
-      .thanks__sign .ic { width: 0.62rem; height: 0.9rem; fill: var(--orn); }
+      .thanks__sign .ic { width: 0.62em; height: 0.9em; fill: var(--orn); }
       .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
       .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); transform: scaleX(-1); } /* Haley 12/11：水平翻轉 */
       .ch--end .sheet { padding-bottom: 3.5rem; }
@@ -344,7 +344,7 @@
       .t-b .ch--end .sheet { z-index: 1; background: none; box-shadow: none; padding: 4rem 2.25rem 3.5rem; }
       .t-b .ch--end .sheet::before { content: none; }
       .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: var(--gold); }
-      .t-b .thanks__sign { color: var(--gold); } /* Haley 12/11 晚：署名改跟標題同一個金色 */
+      .t-b .thanks__sign { color: var(--gold); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)); } /* Haley 12/11 晚：十字跟人名齊高、底下加陰影 */ /* Haley 12/11 晚：署名改跟標題同一個金色 */
       .t-b .thanks__leaf { right: 2.25rem; }
       .t-b .coda { position: relative; height: 185.5px; margin-top: -30px; }
       .t-b .coda__paint { position: absolute; inset: auto 0 0; height: 400px; background: url('paint-bottom.webp') 100% 100% / max(100%, 546px) auto no-repeat; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); }
