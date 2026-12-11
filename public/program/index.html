@@ -163,12 +163,12 @@
       .sh__end .ic { flex: none; width: 1.7rem; height: 0.63rem; fill: var(--orn); transform: scaleX(-1); } /* 原向量梗在右；翻過來讓梗接著細線、葉尖朝外（Haley 12/11） */
 
       /* 主婚人與同工 */
-      .hosts { margin-bottom: 2.25rem; }
-      .hosts dt { margin-bottom: 0.3rem; font: 700 var(--fs-12)/1.4 var(--tc); letter-spacing: 0.2em; color: var(--ink-2); }
+      .hosts { margin-bottom: 2.25rem; text-align: center; } /* Haley 12/11 晚：文字置中、整組置中、間距縮小 */
+      .hosts dt { margin-bottom: 0.3rem; font: 700 var(--fs-12)/1.4 var(--tc); letter-spacing: 0.2em; text-indent: 0.2em; color: var(--ink-2); }
       .hosts dd { font: 700 var(--fs-16)/1.6 var(--tc); letter-spacing: 0.06em; color: var(--ink); white-space: nowrap; }
       .hosts small { margin-left: 0.4em; font: 500 var(--fs-12)/1 var(--tc); letter-spacing: 0.1em; color: var(--ink-2); }
-      .hosts__parents { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
-      .hosts__staff { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.75rem; padding-top: 1.1rem; }
+      .hosts__parents { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 1rem 3.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+      .hosts__staff { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 0.75rem 2.5rem; padding-top: 1.1rem; }
       .hosts__staff small { display: block; margin: 0.15rem 0 0; }
 
       /* 禮拜程序 */
@@ -241,6 +241,7 @@
       .thanks__text > span { display: block; }
       .thanks__en { margin-top: 1.3rem; font: italic 500 var(--fs-16)/1.45 var(--cg); letter-spacing: 0.08em; color: var(--ink-2); text-wrap: balance; }
       .thanks__sign { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.7rem; font: 700 var(--fs-20)/1.4 var(--tc); letter-spacing: 0.3em; color: var(--ink); }
+      .thanks__sign span:first-child { margin-right: -0.3em; } /* 抵掉字距，十字架左右等距 */
       .thanks__sign .ic { width: 0.62rem; height: 0.9rem; fill: var(--orn); }
       .thanks__leaf { position: absolute; right: var(--pad); bottom: 3.6rem; }
       .thanks__leaf .ic { width: 2.4rem; height: 0.9rem; fill: var(--orn); transform: scaleX(-1); } /* Haley 12/11：水平翻轉 */
@@ -341,6 +342,7 @@
       .t-b .ch--end .sheet { z-index: 1; background: none; box-shadow: none; padding: 4rem 2.25rem 3.5rem; }
       .t-b .ch--end .sheet::before { content: none; }
       .t-b .thanks__sign .ic, .t-b .thanks__leaf .ic { fill: var(--gold); }
+      .t-b .thanks__sign { color: var(--gold); } /* Haley 12/11 晚：署名改跟標題同一個金色 */
       .t-b .thanks__leaf { right: 2.25rem; }
       .t-b .coda { position: relative; height: 185.5px; margin-top: -30px; }
       .t-b .coda__paint { position: absolute; inset: auto 0 0; height: 400px; background: url('paint-bottom.webp') 100% 100% / max(100%, 546px) auto no-repeat; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); mask: linear-gradient(transparent 0, rgba(0, 0, 0, 0.45) 144px, #000 336px); }
@@ -477,7 +479,7 @@
               <li class="step" id="s06"><div class="step__in"><span class="step__no" aria-hidden="true">06</span><span class="step__name">禱告</span><span class="step__who"><span class="w">郭憶琴</span>　<span class="w">師母</span></span></div></li>
               <li class="step step--go" id="s07"><a class="step__in" href="#song-2"><span class="step__no" aria-hidden="true">07</span><span class="step__name">獻詩</span><span class="step__who"><span class="w">大甲靈糧堂</span><span class="w">社青</span></span><span class="step__more"><span class="step__what"><span class="w"><span class="nw"><svg class="ic ic-note" aria-hidden="true"><use href="#i-note"/></svg>好喜歡</span></span><span class="w">與你在一起</span></span><span class="step__go">歌詞<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
               <li class="step" id="s08"><div class="step__in"><span class="step__no" aria-hidden="true">08</span><span class="step__name">勉勵</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span><span class="step__what"><span class="w">〈愛，是一場「航」向</span><span class="w">幸福的「欣」旅程〉</span></span></div></li>
-              <li class="step" id="s09"><div class="step__in"><span class="step__no" aria-hidden="true">09</span><span class="step__name">證婚</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span><span class="step__what"><span class="w">盟約、交換信物、宣告、</span><span class="w">揭紗、點燭</span></span></div></li>
+              <li class="step" id="s09"><div class="step__in"><span class="step__no" aria-hidden="true">09</span><span class="step__name">證婚</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span><span class="step__what"><span class="w">點燭、盟約、交換信物、</span><span class="w">宣告、揭紗</span></span></div></li>
               <li class="step" id="s10"><div class="step__in"><span class="step__no" aria-hidden="true">10</span><span class="step__name">謝親恩</span><span class="step__who"><span class="w">新郎、</span><span class="w">新娘</span></span></div></li>
               <li class="step step--go" id="s11"><a class="step__in" href="#song-3"><span class="step__no" aria-hidden="true">11</span><span class="step__name">唱詩</span><span class="step__who"><span class="w">會眾</span></span><span class="step__more"><span class="step__what"><span class="w"><span class="nw"><svg class="ic ic-note" aria-hidden="true"><use href="#i-note"/></svg>愛的真諦</span></span></span><span class="step__go">歌詞<svg class="ic ic-down" aria-hidden="true"><use href="#i-down"/></svg></span></span></a></li>
               <li class="step" id="s12"><div class="step__in"><span class="step__no" aria-hidden="true">12</span><span class="step__name">祝禱</span><span class="step__who"><span class="w">王銘智</span>　<span class="w">牧師</span></span></div></li>
