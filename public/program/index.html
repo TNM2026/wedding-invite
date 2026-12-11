@@ -168,12 +168,13 @@
       .step__more { grid-area: more; display: flex; align-items: center; gap: 0.6rem; }
       .step__more .step__what { min-width: 0; }
       a.step__in:active { background: var(--press); }
-      .step__no { grid-area: no; font: italic 700 1.3rem/1 var(--cg); color: var(--num); }
-      .step__name { grid-area: name; font: 700 1.25rem/1.4 var(--tc); letter-spacing: 0.36em; color: var(--ink); white-space: nowrap; }
-      .step__who { grid-area: who; justify-self: end; text-align: right; font: 500 0.9375rem/1.5 var(--tc); letter-spacing: 0.06em; color: var(--ink-2); }
-      .step__what { grid-area: what; margin-top: 0.2rem; font: 500 1rem/1.6 var(--tc); letter-spacing: 0.04em; color: var(--ink); }
+      /* 清單內文字 Haley 12/11 晚：全部再縮兩級（−4px）：編號 20.8→16.8、名稱 20→16、服事者 15→11、內容 16→12、按鈕 13→9 */
+      .step__no { grid-area: no; font: italic 700 1.05rem/1 var(--cg); color: var(--num); }
+      .step__name { grid-area: name; font: 700 1rem/1.4 var(--tc); letter-spacing: 0.36em; color: var(--ink); white-space: nowrap; }
+      .step__who { grid-area: who; justify-self: end; text-align: right; font: 500 0.6875rem/1.5 var(--tc); letter-spacing: 0.06em; color: var(--ink-2); }
+      .step__what { grid-area: what; margin-top: 0.2rem; font: 500 0.75rem/1.6 var(--tc); letter-spacing: 0.04em; color: var(--ink); }
       .step__what .ic-note { display: inline-block; width: 0.95em; height: 0.95em; margin: 0 0.35em 0 -0.05em; vertical-align: -0.12em; fill: var(--orn); }
-      .step__go { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.1rem; height: 1.9rem; margin-top: 0.2rem; padding: 0 0.5rem 0 0.75rem; border: 1px solid var(--rule-2); border-radius: 99px; font: 700 0.8125rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
+      .step__go { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.1rem; height: 1.9rem; margin-top: 0.2rem; padding: 0 0.5rem 0 0.75rem; border: 1px solid var(--rule-2); border-radius: 99px; font: 700 0.5625rem/1 var(--tc); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
       .step__go .ic { width: 0.95rem; height: 0.95rem; }
 
       /* 攝影留念 */
@@ -181,8 +182,9 @@
       .photo h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; margin-bottom: 0.7rem; font: 700 1.1875rem/1.5 var(--tc); letter-spacing: 0.08em; color: var(--title); }
       .photo h3 .en { font: italic 500 1.1rem/1 var(--cg); letter-spacing: 0; }
       .photo li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.7rem 0 0.72rem; border-top: 1px solid var(--rule); }
-      .photo li b { width: 1rem; font: italic 700 1.45rem/1 var(--cg); color: var(--num); }
-      .photo li span { font: 500 1.0625rem/1.5 var(--tc); letter-spacing: 0.08em; }
+      /* 拍照順序也縮兩級（Haley 12/11 晚）：編號 23.2→19.2、文字 17→13；標題不動 */
+      .photo li b { width: 1rem; font: italic 700 1.2rem/1 var(--cg); color: var(--num); }
+      .photo li span { font: 500 0.8125rem/1.5 var(--tc); letter-spacing: 0.08em; }
 
       /* 詩歌 */
       .song-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: -0.5rem 0 2.75rem; }
